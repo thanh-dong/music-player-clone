@@ -1,0 +1,35 @@
+id: web-app
+type: container
+name: WebApp
+status: active
+
+goal: |
+  TanStack Start web application providing SSR, client-side UI, audio playback,
+  and server function proxies. Serves the browser client on port 3000. All writes
+  are proxied to the API server via forwardToServer(). Never writes to the database
+  directly.
+
+technology:
+  framework: TanStack Start (React 19, SSR)
+  routing: TanStack Router (file-based)
+  data: TanStack Query (60s staleTime)
+  styling: Tailwind CSS v4
+  animation: Framer Motion
+  icons: Lucide React
+  audio: ogg-opus-decoder + Web Audio API
+  tours: driver.js
+  testing: Vitest + @testing-library/react + jsdom
+
+package: "@music-player/web"
+port: 3000
+
+components:
+  - server-functions
+  - audio-player
+  - realtime-state
+  - pages
+  - ui-components
+  - demo-mode
+
+code-map:
+  - packages/web/src/**/*

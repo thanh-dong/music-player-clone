@@ -1,0 +1,36 @@
+id: listener-tracking
+type: component
+container: api-server
+name: ListenerTracking
+status: active
+
+goal: |
+  Tracks which users are actively listening to audio. In-memory storage (not persisted),
+  deduplicates by Slack ID (one entry per user regardless of tabs), broadcasts updates
+  to all production clients via Socket.IO with 2-second debounce. Demo room sockets
+  are skipped. No-op suppression avoids redundant broadcasts.
+
+dependencies:
+  - realtime
+
+refs: []
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+data-model:
+  - "Map<socketId, ListenerInfo> (listenersBySocket)"
+  - "Map<slackId, socketId> (socketsBySlackId — reverse index)"
+
+events:
+  - { event: "listener:join", direction: "client → server", action: "addListener(socketId, info), schedule broadcast" }
+  - { event: "listener:leave", direction: "client → server", action: "removeListener(socketId, slackId), schedule broadcast" }
+  - { event: "listener:request", direction: "client → server", action: "Emit current getUniqueListeners() to requesting socket" }
+  - { event: "listeners:updated", direction: "server → clients", action: "Broadcast deduplicated ListenerInfo[]" }
+  - { event: "disconnect", direction: "Socket.IO", action: "removeListenerBySocketId(socketId), cleanup" }
+
+broadcast-debounce: 2000ms
+
+code-map:
+  - packages/server/src/lib/listener-tracking.ts

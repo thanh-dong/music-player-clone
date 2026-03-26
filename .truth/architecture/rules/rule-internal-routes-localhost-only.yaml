@@ -1,0 +1,35 @@
+id: rule-internal-routes-localhost-only
+type: rule
+name: Internal Routes Localhost Only
+
+goal: |
+  Protect internal API routes from external access. /internal/* routes are
+  meant exclusively for web-to-server communication on localhost.
+
+rule: |
+  Never expose /internal/* routes externally. They are localhost-only between
+  the web server (port 3000) and API server (port 3001). All internal routes
+  require the X-Internal-Secret header for authentication. External clients
+  (browsers, Slack) must never reach /internal/* endpoints directly.
+
+golden-example: |
+  // forwardToServer sends to localhost only
+  const response = await fetch(`http://localhost:3001/internal/${path}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Internal-Secret": INTERNAL_API_SECRET,
+    },
+    body: JSON.stringify(data),
+  });
+
+anti-patterns:
+  - "Exposing /internal/* routes through a reverse proxy to the internet"
+  - "Calling /internal/* routes directly from browser JavaScript"
+  - "Removing X-Internal-Secret authentication from internal routes"
+  - "Using a public URL instead of localhost for internal API calls"
+
+applies-to:
+  - http-api
+  - server-functions
+  - auth

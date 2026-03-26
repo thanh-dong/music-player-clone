@@ -1,0 +1,61 @@
+id: ui-components
+type: component
+container: web-app
+name: UiComponents
+status: active
+
+goal: |
+  Shared presentational components used across pages. Includes the queue display,
+  song submission form, modals, admin controls, demo components, and utility
+  components. Dark theme with Tailwind CSS v4, Framer Motion animations, Lucide
+  React icons.
+
+dependencies:
+  - server-functions
+  - realtime-state
+
+refs: []
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+catalog:
+  core:
+    - { name: AddSongSection, file: AddSongSection.tsx, purpose: "Song submission (URL input, search, preview, playlist import)" }
+    - { name: PlaylistQueueSection, file: PlaylistQueueSection.tsx, purpose: "Ranked queue with voting, flagging, admin actions" }
+    - { name: NowPlayingBar, file: NowPlayingBar.tsx, purpose: "Fixed bottom bar (song info, play/pause, volume, status)" }
+    - { name: Sidebar, file: Sidebar.tsx, purpose: "Navigation (dashboard, leaderboard, admin, logout)" }
+    - { name: AudioPlayer, file: AudioPlayer.tsx, purpose: "Full-screen audio player view" }
+    - { name: SeekProgressBar, file: SeekProgressBar.tsx, purpose: "Admin-only seek control on progress bar" }
+    - { name: AdminBroadcastControls, file: AdminBroadcastControls.tsx, purpose: "Admin playback panel (play/pause/stop/next)" }
+    - { name: PageWrapper, file: PageWrapper.tsx, purpose: "Shared page layout with weather badge and jamming dropdown" }
+  modals:
+    - { name: FlagModal, file: FlagModal.tsx, purpose: "Flag song with reason selection" }
+    - { name: UnflagModal, file: UnflagModal.tsx, purpose: "Confirm unflag action" }
+    - { name: SkipModal, file: SkipModal.tsx, purpose: "Lucky skip confirmation" }
+    - { name: ReplayConfirmModal, file: ReplayConfirmModal.tsx, purpose: "Confirm replay of played song" }
+    - { name: ModalOverlay, file: ModalOverlay.tsx, purpose: "Reusable backdrop + container" }
+  actions:
+    - { name: FlagButton, file: FlagButton.tsx, purpose: "Row action for flagging" }
+    - { name: BlockButton, file: BlockButton.tsx, purpose: "Admin row action for blacklisting" }
+    - { name: LuckySkipButton, file: LuckySkipButton.tsx, purpose: "Weekly skip button" }
+  demo:
+    - { name: DemoBanner, file: DemoBanner.tsx, purpose: "Yellow banner when in demo mode" }
+    - { name: GuidedDemoDriver, file: GuidedDemoDriver.tsx, purpose: "driver.js tour overlay" }
+    - { name: GuidedDemoFlowPicker, file: GuidedDemoFlowPicker.tsx, purpose: "Tour flow selection modal" }
+  utility:
+    - { name: Skeleton, file: Skeleton.tsx, purpose: "Loading skeleton placeholder" }
+    - { name: Toggle, file: Toggle.tsx, purpose: "Reusable toggle switch" }
+
+hooks:
+  - { name: useWeather, file: hooks/useWeather.ts, purpose: "Fetches HCM weather from wttr.in, 30-min cache" }
+  - { name: useListenerCount, file: hooks/useListenerCount.ts, purpose: "useSyncExternalStore on listener store" }
+  - { name: useListeners, file: hooks/useListeners.ts, purpose: "Emits listener:join/leave based on stream state, 2s debounce" }
+
+code-map:
+  - packages/web/src/components/*.tsx
+  - packages/web/src/hooks/useWeather.ts
+  - packages/web/src/hooks/useListenerCount.ts
+  - packages/web/src/hooks/useListeners.ts
+  - packages/web/src/lib/listener-store.ts

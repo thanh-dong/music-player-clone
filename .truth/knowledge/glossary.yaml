@@ -1,0 +1,84 @@
+terms:
+  - term: Queue
+    definition: Today's list of submitted songs, sorted by vote count (descending)
+    context: Resets daily at midnight HCM (UTC+7). Top song auto-plays.
+    related: [queue-engine, Dashboard, Queue]
+
+  - term: Now Playing
+    definition: The currently streaming song — always the top-voted active song
+    context: Managed by checkNowPlaying(), cached in app_state table
+    related: [queue-engine, audio-pipeline, NowPlayingBar]
+
+  - term: Vote
+    definition: User endorsement of a queued song. More votes = higher queue position.
+    context: Toggle-based (vote/unvote). Awards POINTS_VOTE_CAST (+2).
+    related: [queue-engine, gamification]
+
+  - term: Flag
+    definition: User report that a song is inappropriate
+    context: 5 flags = automatic suspension. Composite PK (song_id + user_id).
+    related: [http-api, AdminFlagged]
+
+  - term: Suspension
+    definition: Song status after reaching flag threshold, removed from active queue
+    context: Admin must resolve (remove or reinstate). Status value "suspended".
+    related: [AdminFlagged]
+
+  - term: Blacklist
+    definition: Permanently blocked songs or genres
+    context: Blocked by youtube_id (songs) or genre name. Cannot be re-added.
+    related: [AdminBlacklist, queue-engine]
+
+  - term: Lucky Skip
+    definition: Weekly skip — user can skip one song per week from the queue
+    context: Resets weekly. Tracked in skips table.
+    related: [gamification]
+
+  - term: Streak
+    definition: Consecutive days a user has submitted at least one song
+    context: Updated during daily reset. Awards streak achievements.
+    related: [gamification]
+
+  - term: Points
+    definition: Gamification currency awarded for actions
+    context: |
+      POINTS_SONG_SUBMITTED: +5
+      POINTS_VOTE_CAST: +2
+      POINTS_SONG_PLAYED: +10 (when your song plays)
+      Tracked in point_events ledger with reason + ref_id.
+    related: [gamification]
+
+  - term: Achievement
+    definition: Badge earned for milestones (7 types)
+    context: Checked after song submission, voting, daily/weekly reset
+    related: [gamification, Leaderboard]
+
+  - term: Demo Mode
+    definition: Isolated demo environment using in-memory SQLite database
+    context: Session has is_demo flag. Socket.IO events scoped to "demo" room.
+    related: [demo-mode, ref-demo-isolation, Devtool]
+
+  - term: Replay Mode
+    definition: After all active songs played, previously played songs replay
+    context: Songs with played=1 sink to bottom, ordered by created_at
+    related: [queue-engine]
+
+  - term: Server Function
+    definition: TanStack Start createServerFn that proxies to API server
+    context: All writes go through forwardToServer() with X-Internal-Secret header
+    related: [server-functions, ref-server-function-proxy]
+
+  - term: Broadcast
+    definition: Socket.IO event sent to all connected clients
+    context: 14 event types. Demo mode uses io.to("demo") for isolation.
+    related: [realtime, ref-realtime-broadcasting]
+
+  - term: Audio Pipeline
+    definition: Server-side audio extraction and streaming chain
+    context: yt-dlp extracts URL → FFmpeg transcodes to Ogg Opus → HTTP chunked transfer
+    related: [audio-pipeline, audio-player]
+
+  - term: Daily Reset
+    definition: Midnight HCM process that archives queue and refreshes for new day
+    context: Archives to history, updates streaks, checks achievements, broadcasts reset
+    related: [queue-engine]

@@ -1,0 +1,39 @@
+id: ref-realtime-broadcasting
+type: ref
+name: Real-Time Broadcasting (Socket.IO Events)
+
+goal: |
+  Provide instant UI updates when server state changes. Socket.IO broadcasts events
+  to connected clients, which invalidate TanStack Query caches to trigger re-fetches.
+  Fallback polling ensures data freshness when WebSocket is disconnected.
+
+choice: |
+  Socket.IO for server-to-client event broadcasts (18 event types). Client-side
+  useRealtimeQueue hook maps events to TanStack Query invalidations. TanStack Query
+  polling (60s staleTime, refetchOnWindowFocus: false) as fallback.
+
+why: |
+  Push-based updates provide sub-second UI freshness for queue changes, audio events,
+  and admin actions. TanStack Query cache invalidation (not direct state mutation)
+  ensures data consistency — the authoritative data always comes from the server.
+  Polling fallback handles WebSocket disconnections gracefully.
+
+applies-to:
+  - realtime
+  - realtime-state
+
+golden-example: |
+  // Server: broadcast after mutation
+  broadcastQueueUpdate(io, todayPlaylist);
+
+  // Client: invalidate cache on event
+  socket.on("queue:updated", () => {
+    queryClient.invalidateQueries({ queryKey: ["playlist"] });
+    queryClient.invalidateQueries({ queryKey: ["dashboard-stats"] });
+  });
+
+anti-patterns:
+  - "Mutating client state directly from Socket.IO events (bypassing TanStack Query)"
+  - "Using Socket.IO for data fetching (it's for notifications only)"
+  - "Forgetting to broadcast after server-side mutations"
+  - "Not handling the offline/disconnected state in UI"

@@ -1,0 +1,32 @@
+id: rule-no-direct-sql-interpolation
+type: rule
+name: No Direct SQL Interpolation
+
+goal: |
+  Prevent SQL injection by ensuring all database queries use parameterized
+  prepared statements. Never interpolate user input into SQL strings.
+
+rule: |
+  All SQL queries MUST use parameterized prepared statements with positional
+  placeholders (?1, ?2, etc.). Never use string interpolation, template
+  literals, or string concatenation to build SQL queries with user data.
+
+golden-example: |
+  // CORRECT: parameterized query
+  db.prepare("SELECT * FROM songs WHERE youtube_id = ?1").get(youtubeId);
+
+  // CORRECT: parameterized insert
+  db.prepare("INSERT INTO songs (title, youtube_id) VALUES (?1, ?2)")
+    .run(title, youtubeId);
+
+anti-patterns:
+  - "db.prepare(`SELECT * FROM songs WHERE id = ${songId}`)"
+  - "db.prepare('SELECT * FROM songs WHERE title = \\'' + title + '\\'')"
+  - "Using string concatenation for any part of a SQL query that includes user input"
+
+applies-to:
+  - database
+  - queue-engine
+  - gamification
+  - auth
+  - slack-integration

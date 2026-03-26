@@ -1,0 +1,43 @@
+id: slack-integration
+type: component
+container: api-server
+name: SlackIntegration
+status: active
+
+goal: |
+  Slack integration for song submission via /add slash command, bot notifications
+  to the #music channel (now playing, daily reset summary), and HMAC-SHA256
+  request signature verification to prevent replay attacks and request forgery.
+
+dependencies:
+  - queue-engine
+  - database
+
+refs:
+  - ref-hexagonal-architecture
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+slash-commands:
+  - command: /add
+    pattern: "/add [youtube-url]"
+    flow:
+      - Slack sends POST /slack/commands/add
+      - HMAC-SHA256 signature verification (300s max age)
+      - Parse form body
+      - Call addSongCore(slack_id, url)
+      - Return ephemeral response
+      - Post to #music channel (fire-and-forget)
+
+bot-notifications:
+  - trigger: now-playing
+    message: "Now playing: {title} by {submitter}"
+  - trigger: daily-reset
+    message: "Summary (top song, stats) + reset announcement"
+
+code-map:
+  - packages/server/src/lib/slack-notify.ts
+  - packages/server/src/lib/slack-verify.ts
+  - packages/server/src/routes/slack.ts

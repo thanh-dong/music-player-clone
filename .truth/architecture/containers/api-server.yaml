@@ -1,0 +1,35 @@
+id: api-server
+type: container
+name: ApiServer
+status: active
+
+goal: |
+  Hono + Bun API server that owns all data writes, database access, real-time broadcasting,
+  audio streaming pipeline, and external integrations (Slack, YouTube). Runs on port 3001.
+  All mutations from the web app proxy through internal HTTP routes authenticated via
+  X-Internal-Secret header.
+
+technology:
+  runtime: Bun >= 1.1
+  framework: Hono
+  database: SQLite (bun:sqlite, WAL mode)
+  realtime: Socket.IO (@socket.io/bun-engine)
+  audio: yt-dlp + FFmpeg (Ogg Opus)
+  testing: bun:test
+
+package: "@music-player/server"
+port: 3001
+
+components:
+  - http-api
+  - database
+  - realtime
+  - audio-pipeline
+  - auth
+  - gamification
+  - queue-engine
+  - slack-integration
+  - listener-tracking
+
+code-map:
+  - packages/server/src/**/*

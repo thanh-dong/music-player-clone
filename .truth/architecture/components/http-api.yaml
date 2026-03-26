@@ -1,0 +1,78 @@
+id: http-api
+type: component
+container: api-server
+name: HttpApi
+status: active
+
+goal: |
+  Central HTTP layer exposing all server operations via Hono routes. Internal routes
+  are localhost-only (web → server proxy via X-Internal-Secret), public routes handle
+  Slack webhooks and audio streaming. 45+ POST endpoints organized by domain, plus
+  GET /audio/stream for chunked Ogg Opus delivery.
+
+dependencies:
+  - auth
+  - queue-engine
+  - gamification
+  - audio-pipeline
+  - database
+  - realtime
+  - slack-integration
+  - listener-tracking
+
+refs:
+  - ref-server-function-proxy
+
+rules:
+  - rule-internal-routes-localhost-only
+  - rule-validate-helper
+
+adrs:
+  - adr-001-c3-adoption
+
+route-groups:
+  - group: /internal/auth/*
+    endpoints: 4
+    purpose: OAuth exchange, session validation, logout, dev-login
+  - group: /internal/songs/*
+    endpoints: 7
+    purpose: Add, preview, search, flag, unflag, today-count, recent
+  - group: /internal/votes/*
+    endpoints: 3
+    purpose: Toggle vote, songs today, my votes
+  - group: /internal/playlist/*
+    endpoints: 4
+    purpose: Today queue, mark played, report unplayable, now playing
+  - group: /internal/dashboard/*
+    endpoints: 1
+    purpose: Stats (songs, votes, users, streak)
+  - group: /internal/skips/*
+    endpoints: 2
+    purpose: Use skip, check status
+  - group: /internal/achievements/*
+    endpoints: 2
+    purpose: Check, user achievements
+  - group: /internal/leaderboard/*
+    endpoints: 2
+    purpose: Rankings, achievement cards
+  - group: /internal/history/*
+    endpoints: 2
+    purpose: Date list, date snapshot
+  - group: /internal/admin/*
+    endpoints: 18
+    purpose: Users, blacklist, flagged, playlist controls, import
+  - group: /internal/demo/*
+    endpoints: 2
+    purpose: Start, stop demo mode
+  - group: GET /audio/stream
+    endpoints: 1
+    purpose: HTTP chunked Ogg Opus audio stream
+  - group: POST /slack/commands/add
+    endpoints: 1
+    purpose: Slack slash command handler
+
+code-map:
+  - packages/server/src/routes/internal.ts
+  - packages/server/src/routes/audio.ts
+  - packages/server/src/routes/slack.ts
+  - packages/server/src/index.ts

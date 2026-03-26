@@ -1,0 +1,56 @@
+id: queue-engine
+type: component
+container: api-server
+name: QueueEngine
+status: active
+
+goal: |
+  Core queue management: song submission with full validation pipeline (URL parse,
+  blacklist check, duplicate check, metadata fetch, genre detection, genre blocklist,
+  daily limit enforcement), automatic now-playing progression, audio finish handling
+  with points/achievements, and daily reset scheduling at midnight HCM (UTC+7).
+
+dependencies:
+  - database
+  - gamification
+  - realtime
+  - audio-pipeline
+
+refs:
+  - ref-hexagonal-architecture
+rules:
+  - rule-no-direct-sql-interpolation
+
+adrs:
+  - adr-001-c3-adoption
+
+submission-pipeline:
+  - Parse YouTube URL → extract video ID
+  - Check blacklist (by youtube_id)
+  - Check duplicate (same youtube_id today)
+  - Fetch metadata (YouTube Data API → oEmbed fallback)
+  - Auto-detect genre from video tags
+  - Check genre blocklist
+  - Check daily limit (5/day, waived for admins)
+  - Insert song + auto-vote by submitter
+  - Award POINTS_SONG_SUBMITTED (+5)
+  - Check song_submitted achievements
+  - Broadcast queue + leaderboard updates
+  - Trigger checkNowPlaying() (if queue was empty)
+
+url-patterns:
+  - youtube.com/watch?v=ID
+  - youtu.be/ID
+  - youtube.com/embed/ID
+
+daily-limit: 5
+reset-time: "midnight HCM (UTC+7)"
+
+code-map:
+  - packages/server/src/lib/add-song.ts
+  - packages/server/src/lib/now-playing.ts
+  - packages/server/src/lib/audio-advance.ts
+  - packages/server/src/lib/reset-scheduler.ts
+  - packages/server/src/lib/reset-notifications.ts
+  - packages/server/src/lib/time.ts
+  - packages/server/src/lib/youtube.ts

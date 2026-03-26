@@ -1,0 +1,39 @@
+id: flow-admin-broadcast
+name: AdminBroadcast
+description: |
+  Admin controls audio playback for the entire team.
+  Play, pause, seek, stop, and force-play specific songs.
+  All connected clients receive audio stream synchronously.
+
+sequence: "AdminDashboard → BroadcastControls → admin-play → NowPlayingBar{audio streams to all clients}"
+
+steps:
+  1: Admin opens AdminDashboard with BroadcastControls
+  2: Admin clicks play (or force-plays specific song)
+  3: Server starts FFmpeg pipeline (yt-dlp → Ogg Opus)
+  4: Server broadcasts audio:ready via Socket.IO
+  5: All connected clients connect to GET /audio/stream
+  6: Audio streams via HTTP chunked transfer (Ogg Opus)
+  7: Admin can pause → audio:paused broadcast
+  8: Admin can seek → audio:seeked broadcast
+  9: Admin can stop → audio:finished broadcast
+  10: When song ends → handleAudioFinished() → auto-advance to next
+
+state-machine:
+  - on: admin-play
+    from: stopped
+    to: playing
+  - on: admin-pause
+    from: playing
+    to: paused
+  - on: admin-seek
+    from: playing
+  - on: admin-stop
+    from: playing
+    to: stopped
+  - on: audio-finished
+    from: playing
+    to: stopped
+
+components: [audio-pipeline, http-api, queue-engine, realtime, audio-player]
+screens: [AdminDashboard]

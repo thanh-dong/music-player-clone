@@ -1,0 +1,24 @@
+id: flow-vote-and-queue
+name: VoteAndQueue
+description: |
+  User votes on songs in the queue. Votes reorder the queue in real-time.
+  Top-voted song auto-plays via server-side audio streaming.
+  Points awarded for voting.
+
+sequence: "Dashboard → PlaylistQueue → vote-song → queue reorders → NowPlayingBar{top song plays}"
+
+steps:
+  1: User sees vote-sorted queue in PlaylistQueue
+  2: User toggles vote on a song
+  3: Server awards POINTS_VOTE_CAST (+2)
+  4: Server broadcasts queue:updated via Socket.IO
+  5: All clients reorder queue in real-time
+  6: If vote changes top song, checkNowPlaying() triggers
+  7: New top song starts streaming via audio pipeline
+
+data-requirements:
+  - song_id (from queue)
+  - user session (for vote dedup)
+
+components: [queue-engine, http-api, server-functions, realtime, gamification]
+screens: [Dashboard, Queue]

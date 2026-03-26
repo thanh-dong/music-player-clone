@@ -1,0 +1,73 @@
+id: server-functions
+type: component
+container: web-app
+name: ServerFunctions
+status: active
+
+goal: |
+  Thin server function layer using TanStack Start createServerFn(). Validates inputs
+  with Zod schemas and proxies all writes to the API server via forwardToServer() HTTP
+  POST. Runs on the web server (SSR), never in the browser. Attaches session token
+  from cookie and X-Internal-Secret header automatically.
+
+dependencies:
+  - http-api
+
+refs:
+  - ref-server-function-proxy
+
+rules:
+  - rule-internal-routes-localhost-only
+
+adrs:
+  - adr-001-c3-adoption
+
+function-groups:
+  - group: auth
+    file: lib/auth.ts
+    functions: [getAuthUser, initiateSlackOAuth, exchangeOAuthCode, logoutUser, devLogin]
+  - group: songs
+    file: lib/songs.ts
+    functions: [addSong, searchSongs, previewSong, getTodayCount, getRecentSongs]
+  - group: voting
+    file: lib/voting.ts
+    functions: [toggleVote, getSongsVotedToday, getMyVotesToday]
+  - group: playlist
+    file: lib/playlist.ts
+    functions: [fetchTodayPlaylist, markPlayed, reportUnplayable, fetchNowPlaying]
+  - group: flags
+    file: lib/flags.ts
+    functions: [flagSong, unflagSong, getFlagCount]
+  - group: admin
+    file: lib/admin.ts
+    functions: [listUsers, setAdmin, importPlaylist]
+  - group: blacklist
+    file: lib/blacklist.ts
+    functions: [listBlacklistedSongs, addToBlacklist, removeFromBlacklist, listBlockedGenres, setBlockedGenre]
+  - group: leaderboard
+    file: lib/leaderboard.ts
+    functions: [fetchLeaderboardRankings, fetchLeaderboardAchievements]
+  - group: history
+    file: lib/history.ts
+    functions: [fetchHistoryDates, fetchHistorySnapshot]
+  - group: skips
+    file: lib/skips.ts
+    functions: [useSkip, checkSkipStatus]
+  - group: demo
+    file: lib/demo.ts
+    functions: [startDemo, stopDemo]
+
+code-map:
+  - packages/web/src/lib/auth.ts
+  - packages/web/src/lib/songs.ts
+  - packages/web/src/lib/voting.ts
+  - packages/web/src/lib/playlist.ts
+  - packages/web/src/lib/flags.ts
+  - packages/web/src/lib/admin.ts
+  - packages/web/src/lib/blacklist.ts
+  - packages/web/src/lib/leaderboard.ts
+  - packages/web/src/lib/history.ts
+  - packages/web/src/lib/skips.ts
+  - packages/web/src/lib/demo.ts
+  - packages/web/src/lib/internal-api.ts
+  - packages/web/src/lib/query-utils.ts

@@ -1,0 +1,51 @@
+id: realtime
+type: component
+container: api-server
+name: Realtime
+status: active
+
+goal: |
+  Server-side Socket.IO real-time event broadcasting to connected browser clients.
+  Handles queue updates, audio events, admin events, listener tracking, and leaderboard
+  changes. Demo mode uses Socket.IO rooms (io.to("demo")) for isolated events.
+  18 event types total.
+
+dependencies:
+  - database
+
+refs:
+  - ref-realtime-broadcasting
+  - ref-demo-isolation
+
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+events:
+  queue:
+    - { event: "queue:updated", payload: "PlaylistSong[]", trigger: "Vote toggle, song add/remove, status change" }
+    - { event: "song:added", payload: "{ song }", trigger: "New song submitted" }
+    - { event: "song:removed", payload: "{ songId }", trigger: "Song removed from queue" }
+    - { event: "nowplaying:changed", payload: "NowPlaying", trigger: "Auto-advance to next song" }
+    - { event: "leaderboard:updated", payload: "—", trigger: "Points change (debounced 500ms)" }
+    - { event: "queue:reset", payload: "—", trigger: "Daily midnight reset" }
+  audio:
+    - { event: "audio:ready", payload: "AudioStreamInfo", trigger: "FFmpeg stream started" }
+    - { event: "audio:paused", payload: "{ position }", trigger: "Admin pause broadcast" }
+    - { event: "audio:seeked", payload: "AudioSeekedPayload", trigger: "Admin seek to position" }
+    - { event: "audio:finished", payload: "—", trigger: "Song playback complete" }
+    - { event: "audio:error", payload: "{ error }", trigger: "Stream error" }
+  listener:
+    - { event: "listener:join", payload: "ListenerInfo", trigger: "Client starts playing audio" }
+    - { event: "listener:leave", payload: "{ slack_id }", trigger: "Client stops playing audio" }
+    - { event: "listener:request", payload: "—", trigger: "Client requests current listener list" }
+    - { event: "listeners:updated", payload: "ListenerInfo[]", trigger: "Server broadcasts updated list (debounced 2s)" }
+  admin:
+    - { event: "flagged:updated", payload: "—", trigger: "Song flagged/resolved" }
+    - { event: "blacklist:updated", payload: "—", trigger: "Blacklist modified" }
+    - { event: "users:updated", payload: "—", trigger: "User admin status changed" }
+
+code-map:
+  - packages/server/src/lib/io.ts
+  - packages/server/src/lib/broadcast.ts

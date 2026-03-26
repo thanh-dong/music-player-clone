@@ -1,0 +1,45 @@
+id: flow-submit-song
+name: SubmitSong
+description: |
+  Complete flow for submitting a YouTube song to the queue.
+  Includes URL validation, duplicate/blacklist checks, daily limit enforcement,
+  auto-vote by submitter, points award, and real-time queue broadcast.
+
+on: submit-song
+
+sequence: "Dashboard → paste URL → AddSongSection{preview} → submit-song → Dashboard{song in queue, queue reordered}"
+
+steps:
+  1: User pastes YouTube URL or searches by keyword
+  2: Client calls songs/preview — validates URL, checks embeddability
+  3: Preview shows title, thumbnail, duration, genre
+  4: User confirms submission
+  5: Server pipeline (addSongCore):
+     - Parse YouTube URL → extract video ID
+     - Check blacklist (by youtube_id)
+     - Check duplicate (same youtube_id today)
+     - Fetch metadata (YouTube Data API → oEmbed fallback)
+     - Auto-detect genre from video tags
+     - Check genre blocklist
+     - Check daily limit (5/day, waived for admins)
+     - Insert song + auto-vote by submitter
+     - Award POINTS_SONG_SUBMITTED (+5)
+     - Check song_submitted achievements
+     - Broadcast queue + leaderboard updates
+     - Trigger checkNowPlaying() if queue was empty
+  6: Queue updates in real-time for all connected users
+
+error-paths:
+  - "URL invalid → error message, stay on form"
+  - "Song blacklisted → rejection message"
+  - "Duplicate today → rejection message"
+  - "Daily limit reached → rejection message with count"
+  - "Genre blocked → rejection message"
+
+data-requirements:
+  - youtube_url (from user input)
+  - genre (auto-detected or user-selected)
+  - user session (for daily limit check)
+
+components: [queue-engine, http-api, server-functions, realtime]
+screens: [Dashboard]

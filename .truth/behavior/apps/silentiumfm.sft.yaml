@@ -1,0 +1,247 @@
+app:
+  name: SilentiumFM
+  description: Team music voting and queue management web app
+
+  regions:
+    - name: Sidebar
+      description: Main navigation with links to all sections
+      events: [navigate]
+    - name: NowPlayingBar
+      description: Persistent audio player bar showing current song, seek, volume
+      tags: [persistent]
+      events: [toggle-play, seek, volume-change, mute-toggle]
+
+  screens:
+    # === Auth Screens ===
+    - name: Login
+      description: Slack OAuth login page with branding
+      regions:
+        - name: LoginForm
+          events: [login-with-slack]
+      states:
+        - on: login-with-slack
+          from: idle
+          action: navigate(AuthSlack)
+
+    - name: AuthSlack
+      description: Redirect to Slack OAuth authorization
+      states:
+        - on: oauth-redirect
+          from: redirecting
+          action: navigate(AuthCallback)
+
+    - name: AuthCallback
+      description: OAuth callback - exchanges code for session
+      states:
+        - on: auth-success
+          from: exchanging
+          action: navigate(Dashboard)
+        - on: auth-failure
+          from: exchanging
+          action: navigate(Login)
+
+    - name: AuthDevLogin
+      description: Dev-only login bypass (no Slack required)
+      tags: [dev-only]
+      regions:
+        - name: DevLoginForm
+          events: [dev-login]
+
+    # === Main App Screens ===
+    - name: Dashboard
+      description: Combined view with stats, playlist queue, and add song form
+      regions:
+        - name: StatsBar
+          description: Today's stats (songs, votes, active users, streak)
+        - name: AddSongSection
+          description: YouTube URL input, search, preview, submit
+          events: [submit-song, search-youtube, preview-song]
+          states:
+            - on: submit-song
+              from: previewing
+              to: submitting
+            - on: search-youtube
+              from: idle
+              to: searching
+            - on: preview-song
+              from: searching
+              to: previewing
+        - name: PlaylistQueue
+          description: Vote-sorted queue of today's songs
+          events: [vote-song, flag-song, skip-song, mute-song]
+          states:
+            - on: vote-song
+              from: browsing
+            - on: flag-song
+              from: browsing
+              to: flagging
+      states:
+        - on: submit-song
+          from: browsing
+
+    - name: Queue
+      description: Full playlist queue view
+      regions:
+        - name: QueueList
+          description: All songs sorted by votes
+          events: [vote-song, flag-song, unflag-song, add-from-history]
+        - name: ReplaySection
+          description: Previously played songs available for replay
+          tags: [has-played-songs]
+
+    - name: Leaderboard
+      description: Top 20 users by period with achievements
+      regions:
+        - name: PeriodTabs
+          description: Week / Month / All-time tabs
+          events: [switch-period]
+        - name: RankingList
+          description: User rankings with points and streaks
+        - name: AchievementsList
+          description: Latest earned achievements
+      states:
+        - on: switch-period
+          from: viewing
+
+    - name: History
+      description: Song history browser by date
+      regions:
+        - name: DatePicker
+          description: List of past 30 dates with song counts
+          events: [select-date]
+        - name: HistoryList
+          description: Snapshot of songs for selected date
+          events: [add-from-history]
+      states:
+        - on: select-date
+          from: browsing
+
+    - name: FeatureRequests
+      description: Community feature request board
+      regions:
+        - name: RequestList
+          events: [upvote-request, create-request]
+        - name: RequestDetail
+          events: [comment, upvote-request]
+          tags: [overlay]
+
+    - name: Radio
+      description: Listen-only mode for non-authenticated users
+      tags: [no-auth]
+      regions:
+        - name: RadioPlayer
+          description: Audio stream with song info display
+          events: [toggle-play]
+
+    # === Admin Screens ===
+    - name: AdminDashboard
+      description: Admin overview with broadcast controls and queue management
+      tags: [admin]
+      regions:
+        - name: BroadcastControls
+          description: Play, pause, seek, stop, force-play controls
+          events: [admin-play, admin-pause, admin-seek, admin-stop, force-play]
+          states:
+            - on: admin-play
+              from: stopped
+              to: playing
+            - on: admin-pause
+              from: playing
+              to: paused
+            - on: admin-stop
+              from: playing
+              to: stopped
+        - name: QueueManagement
+          description: Reorder, remove songs from queue
+          events: [remove-song, reorder-queue]
+
+    - name: AdminFlagged
+      description: Review flagged/suspended songs
+      tags: [admin]
+      regions:
+        - name: FlaggedList
+          description: Suspended songs with flag counts and reasons
+          events: [resolve-flag, bulk-resolve]
+        - name: FlagDetail
+          description: Individual flag entries for a song
+          tags: [overlay]
+      states:
+        - on: resolve-flag
+          from: reviewing
+        - on: bulk-resolve
+          from: reviewing
+
+    - name: AdminBlacklist
+      description: Song and genre blocking management
+      tags: [admin]
+      regions:
+        - name: BlacklistedSongs
+          events: [remove-from-blacklist]
+        - name: BlockedGenres
+          events: [toggle-genre-block]
+
+    - name: AdminUsers
+      description: User management and admin assignment
+      tags: [admin]
+      regions:
+        - name: UserList
+          events: [toggle-admin]
+
+    - name: AdminSettings
+      description: App settings (song limit, flag threshold, schedule)
+      tags: [admin]
+      regions:
+        - name: SettingsEditor
+          description: Staged settings editor with save/discard
+          events: [save-settings, discard-changes]
+
+    - name: AdminExtension
+      description: Browser extension setup guide
+      tags: [admin]
+
+    - name: Devtool
+      description: Demo mode controls and developer tools
+      tags: [dev-only]
+      regions:
+        - name: DemoControls
+          description: Start/stop demo, select guided tour
+          events: [start-demo, stop-demo, start-tour]
+        - name: FlowPicker
+          description: Select guided demo flow
+          events: [select-flow]
+
+  flows:
+    - name: SubmitSong
+      description: User submits a YouTube song to the queue
+      on: submit-song
+      sequence: "Dashboard → paste URL → preview → submit-song → Dashboard{song in queue}"
+
+    - name: VoteAndListen
+      description: User votes on songs and listens to top-voted
+      sequence: "Dashboard → vote-song → queue reorders → NowPlayingBar{top song plays}"
+
+    - name: FlagSong
+      description: User flags inappropriate song, 5 flags triggers suspension
+      on: flag-song
+      sequence: "Dashboard → flag-song → FlagModal{select reason} → confirm → Dashboard{song flagged}"
+
+    - name: AdminBroadcast
+      description: Admin controls audio playback for the team
+      sequence: "AdminDashboard → admin-play → NowPlayingBar{audio streams} → admin-pause → NowPlayingBar{paused}"
+
+    - name: AdminReviewFlags
+      description: Admin reviews and resolves flagged songs
+      sequence: "AdminFlagged → select song → FlagDetail{reasons} → resolve-flag → AdminFlagged{resolved}"
+
+    - name: DailyReset
+      description: Automatic midnight reset of queue and stats
+      sequence: "midnight → archive history → update streaks → check achievements → broadcast reset → Dashboard{fresh queue}"
+
+    - name: SlackAddSong
+      description: User adds song via Slack slash command
+      on: slack-add
+      sequence: "Slack → /add [url] → server validates → Dashboard{song appears via socket}"
+
+    - name: GuestListen
+      description: Non-authenticated user listens via radio mode
+      sequence: "Radio → toggle-play → RadioPlayer{audio streams}"

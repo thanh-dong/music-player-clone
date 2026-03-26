@@ -1,0 +1,33 @@
+id: flow-flagging
+name: FlaggingSong
+description: |
+  User flags inappropriate song with reason. When a song reaches 5 flags,
+  it's automatically suspended and moved to admin review queue.
+  Admin can resolve (remove permanently or reinstate).
+
+on: flag-song
+
+sequence: "Dashboard → flag-song → FlagModal{reason} → confirm → Dashboard{flagged}"
+
+happy-path:
+  1: User clicks flag button on a song
+  2: FlagModal opens — user selects reason (optional text)
+  3: Server records flag (composite PK song_id + user_id)
+  4: If flag count >= threshold (default 5) → song status becomes suspended
+  5: Broadcast flagged:updated + queue:updated
+  6: Song disappears from active queue
+  7: Admin sees song in AdminFlagged screen
+
+admin-resolution:
+  sequence: "AdminFlagged → select song → FlagDetail{all flags} → resolve-flag → AdminFlagged{resolved}"
+  options:
+    - "Remove: permanently remove song, keep on blacklist"
+    - "Reinstate: clear flags, return to active queue"
+    - "Bulk resolve: batch action on multiple songs"
+
+unflag-path:
+  sequence: "Dashboard → unflag-song → Dashboard{flag removed}"
+  description: User can remove their own flag before suspension threshold
+
+components: [http-api, server-functions, realtime, gamification]
+screens: [Dashboard, Queue, AdminFlagged]

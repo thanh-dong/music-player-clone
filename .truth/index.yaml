@@ -1,0 +1,86 @@
+# Source of Truth — Master Index
+# Auto-regenerate: update this when .truth/ entities change
+
+generated: 2026-03-26T04:50:00Z
+
+project:
+  name: SilentiumFM
+  description: Team music voting and queue management web app
+  status: active (feature-complete Phase 5)
+  stack:
+    server: Hono + Bun + SQLite (WAL)
+    web: TanStack Start + React 19 + Tailwind v4
+    shared: Pure TypeScript
+    realtime: Socket.IO
+    audio: yt-dlp + FFmpeg + Ogg Opus + Web Audio API
+    auth: Slack OAuth
+
+containers:
+  - id: api-server
+    name: API Server
+    port: 3001
+    components: [http-api, database, realtime, audio-pipeline, auth, gamification, queue-engine, slack-integration, listener-tracking]
+
+  - id: web-app
+    name: Web App
+    port: 3000
+    components: [server-functions, audio-player, realtime-state, pages, ui-components, demo-mode]
+
+components:
+  server:
+    - { id: http-api, name: HTTP API, container: api-server }
+    - { id: database, name: Database, container: api-server }
+    - { id: realtime, name: Real-Time, container: api-server }
+    - { id: audio-pipeline, name: Audio Pipeline, container: api-server }
+    - { id: auth, name: Auth & Sessions, container: api-server }
+    - { id: gamification, name: Gamification, container: api-server }
+    - { id: queue-engine, name: Queue Engine, container: api-server }
+    - { id: slack-integration, name: Slack Integration, container: api-server }
+    - { id: listener-tracking, name: Listener Tracking, container: api-server }
+  web:
+    - { id: server-functions, name: Server Functions, container: web-app }
+    - { id: audio-player, name: Audio Player, container: web-app }
+    - { id: realtime-state, name: Real-Time State, container: web-app }
+    - { id: pages, name: Pages, container: web-app }
+    - { id: ui-components, name: UI Components, container: web-app }
+    - { id: demo-mode, name: Demo Mode, container: web-app }
+
+refs:
+  - id: ref-hexagonal-architecture
+    applies-to: [http-api, database, queue-engine, gamification, slack-integration]
+  - id: ref-server-function-proxy
+    applies-to: [server-functions, http-api]
+  - id: ref-realtime-broadcasting
+    applies-to: [realtime, realtime-state]
+  - id: ref-demo-isolation
+    applies-to: [database, auth, demo-mode, realtime]
+
+rules:
+  - id: rule-no-direct-sql-interpolation
+    applies-to: [http-api, database, queue-engine, gamification]
+  - id: rule-internal-routes-localhost-only
+    applies-to: [http-api, server-functions]
+  - id: rule-no-cross-domain-imports
+    applies-to: [http-api, queue-engine, gamification, slack-integration]
+  - id: rule-validate-helper
+    applies-to: [http-api]
+
+adrs:
+  - { id: adr-001, name: Adopt C3 Architecture Documentation, status: accepted }
+
+behavior:
+  apps: [SilentiumFM]
+  screens: 16
+  flows: 8
+  events: 30+
+
+knowledge:
+  glossary-terms: 16
+  constraints: 15
+  notes: 1
+
+coverage:
+  components-with-goals: 100%
+  components-with-code-map: 100%
+  screens-with-specs: 100%
+  flows-documented: 8

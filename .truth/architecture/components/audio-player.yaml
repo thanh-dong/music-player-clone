@@ -1,0 +1,56 @@
+id: audio-player
+type: component
+container: web-app
+name: AudioPlayer
+status: active
+
+goal: |
+  Client-side audio playback consuming the server's HTTP chunked Ogg Opus stream.
+  Decodes via ogg-opus-decoder (~1.5MB, lazy-loaded), schedules audio buffers for
+  gapless playback via Web Audio API. Features jitter buffer, generation tracking
+  to drop stale chunks, 200ms fade-in, and user gesture activation requirement.
+
+dependencies:
+  - realtime-state
+  - audio-pipeline
+
+refs:
+  - ref-realtime-broadcasting
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+hooks:
+  - name: useAudioPlayer
+    purpose: "Low-level Web Audio API decoding and scheduling"
+    features:
+      - Lazy OggOpusDecoder loading via dynamic import
+      - "Buffer queue with max AUDIO_MAX_BUFFER_MS (5000ms)"
+      - "Schedule ahead AUDIO_SCHEDULED_AHEAD_MS (1500ms)"
+      - "Startup buffer AUDIO_CLIENT_START_BUFFER_MS (500ms)"
+      - "200ms fade-in via setTargetAtTime()"
+      - "100ms scheduling interval"
+      - "Generation tracking (streamGenerationRef) to drop old chunks"
+  - name: useAudioStream
+    purpose: "Stream lifecycle and Socket.IO event coordination"
+    states: [idle, buffering, playing, paused, finished, error]
+  - name: usePlayController
+    purpose: "Playback state coordination"
+
+socket-events-handled:
+  - audio:ready
+  - audio:paused
+  - audio:seeked
+  - audio:finished
+  - audio:error
+
+code-map:
+  - packages/web/src/hooks/useAudioPlayer.ts
+  - packages/web/src/hooks/useAudioStream.ts
+  - packages/web/src/hooks/usePlayController.ts
+  - packages/web/src/components/NowPlayingBar.tsx
+  - packages/web/src/components/AudioPlayer.tsx
+  - packages/web/src/components/SeekProgressBar.tsx
+  - packages/web/src/contexts/NowPlayingContext.tsx
+  - packages/web/src/lib/audio-autostart.ts

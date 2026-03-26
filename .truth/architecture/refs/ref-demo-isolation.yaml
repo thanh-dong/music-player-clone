@@ -1,0 +1,45 @@
+id: ref-demo-isolation
+type: ref
+name: Demo Mode Database Routing
+
+goal: |
+  Provide a fully isolated demo environment that doesn't affect production data.
+  Demo users interact with an in-memory SQLite database seeded with sample data,
+  while production users are unaffected.
+
+choice: |
+  AsyncLocalStorage-backed Proxy on the db export. AuthMiddleware detects
+  sessions.is_demo = 1 and wraps the request handler in runWithDb(demoDb),
+  transparently routing all db.* calls to the in-memory demo database.
+  Socket.IO uses rooms (io.to("demo")) for event isolation.
+
+why: |
+  Transparent routing means no code changes needed in route handlers or business
+  logic — they all use the same db import. The Proxy pattern intercepts property
+  access and delegates to the correct database instance. In-memory SQLite is fast
+  and disposable (destroyed on demo stop).
+
+applies-to:
+  - database
+  - auth
+  - realtime
+  - demo-mode
+
+golden-example: |
+  // All modules import the same db proxy
+  import { db } from "./db.js";
+
+  // Normal context → production DB
+  // Demo context → in-memory demo DB (set by authMiddleware)
+  db.prepare("SELECT * FROM songs WHERE date = ?").all(today);
+
+  // Middleware routing
+  if (session.is_demo) {
+    return runWithDb(demoDb, () => handler(c));
+  }
+
+anti-patterns:
+  - "Checking is_demo in route handlers (should be transparent via proxy)"
+  - "Using separate route paths for demo (e.g., /demo/internal/songs)"
+  - "Persisting demo data to disk"
+  - "Allowing demo events to reach production Socket.IO clients"

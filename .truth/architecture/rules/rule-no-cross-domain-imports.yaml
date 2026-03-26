@@ -1,0 +1,31 @@
+id: rule-no-cross-domain-imports
+type: rule
+name: No Cross-Domain Imports
+
+goal: |
+  Enforce hexagonal architecture domain boundaries. Domains must not import
+  each other's code, query each other's tables, or modify each other's schemas.
+
+rule: |
+  Domains under packages/server/src/domains/ must NEVER import from another
+  domain's directory. Cross-domain data access must go through /internal/*
+  HTTP routes. Each domain owns its own database tables and migrations.
+  Shared infrastructure (middleware, validate, broadcast, db connection)
+  and @music-player/shared are the only cross-cutting imports allowed.
+
+golden-example: |
+  // CORRECT: game domain calls music domain via HTTP
+  const res = await fetch(`${SERVER_URL}/internal/music/songs/${songId}`, {
+    headers: { "x-internal-secret": INTERNAL_API_SECRET },
+  });
+
+anti-patterns:
+  - "import { db } from '../../domains/music/lib/db.js'"
+  - "import { addSongCore } from '../music/lib/add-song.js'"
+  - "Game domain running SELECT FROM songs (music's table)"
+  - "Adding game-related columns to the songs table (create game_songs instead)"
+
+applies-to:
+  - http-api
+  - database
+  - queue-engine

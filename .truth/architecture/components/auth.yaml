@@ -1,0 +1,45 @@
+id: auth
+type: component
+container: api-server
+name: Auth
+status: active
+
+goal: |
+  Session-based authentication using Slack OAuth 2.0. Middleware validates session tokens
+  on every request, attaches the authenticated user to context, and routes demo sessions
+  to the demo database via AsyncLocalStorage. Sessions last 8 hours with auto-renewal
+  within 1 hour of expiry. Admin middleware guards admin-only routes.
+
+dependencies:
+  - database
+
+refs:
+  - ref-demo-isolation
+
+rules:
+  - rule-internal-routes-localhost-only
+
+adrs:
+  - adr-001-c3-adoption
+
+middleware:
+  - name: authMiddleware
+    steps:
+      - Extract session_token from request body
+      - Look up session in production DB (always prod, never demo)
+      - Check session not expired
+      - Fetch user by user_id
+      - If session.is_demo → wrap handler in runWithDb(demoDb)
+      - Set c.var.user with AuthenticatedUser
+  - name: adminMiddleware
+    steps:
+      - Check c.var.user.is_admin === true
+      - Return 403 if not admin
+
+session:
+  duration: 8 hours
+  renewal-threshold: 1 hour
+
+code-map:
+  - packages/server/src/lib/middleware.ts
+  - packages/server/src/lib/config.ts

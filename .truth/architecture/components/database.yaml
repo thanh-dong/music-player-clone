@@ -1,0 +1,61 @@
+id: database
+type: component
+container: api-server
+name: Database
+status: active
+
+goal: |
+  SQLite database with WAL mode, 7 migration versions, 13 tables, and a transparent
+  AsyncLocalStorage proxy that routes queries to either the production database or an
+  in-memory demo database based on request context. The db export is a Proxy object
+  that switches transparently via runWithDb().
+
+dependencies: []
+
+refs:
+  - ref-demo-isolation
+
+rules:
+  - rule-no-direct-sql-interpolation
+
+adrs:
+  - adr-001-c3-adoption
+
+tables:
+  - name: users
+    purpose: Slack profiles, admin flag, points, streak
+    key-columns: [slack_id, display_name, points, streak_days, is_admin]
+  - name: sessions
+    purpose: Auth sessions with expiry and demo flag
+    key-columns: [token, user_id, expires_at, is_demo]
+  - name: songs
+    purpose: Submitted songs with status and play tracking
+    key-columns: [youtube_id, title, genre, status, played, duration_seconds]
+  - name: votes
+    purpose: Song votes (composite PK song_id + user_id)
+  - name: flags
+    purpose: Song flags with reason (composite PK song_id + user_id)
+  - name: blacklisted_songs
+    purpose: Admin-blocked songs by youtube_id
+  - name: blocked_genres
+    purpose: Admin-blocked genres
+  - name: history
+    purpose: Daily playlist snapshots (JSON)
+  - name: skips
+    purpose: Weekly skip usage tracking
+  - name: achievements
+    purpose: Earned badges (7 types)
+  - name: point_events
+    purpose: Points ledger with reason + ref_id
+  - name: app_state
+    purpose: Key-value store
+  - name: _migrations
+    purpose: Schema version tracking
+
+song-statuses: [active, suspended, blacklisted, removed]
+
+code-map:
+  - packages/server/src/lib/db.ts
+  - packages/server/src/lib/db-schema.ts
+  - packages/server/src/lib/demo-db.ts
+  - packages/server/src/lib/demo-seed-data.ts

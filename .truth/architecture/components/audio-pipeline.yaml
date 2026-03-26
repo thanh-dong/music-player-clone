@@ -1,0 +1,42 @@
+id: audio-pipeline
+type: component
+container: api-server
+name: AudioPipeline
+status: active
+
+goal: |
+  Server-side audio streaming pipeline: extract YouTube audio URL via yt-dlp,
+  transcode to Ogg Opus (48kHz stereo, 160kbps) via FFmpeg, dispatch to connected
+  HTTP clients with prebuffering and coalesced flushing. 200ms Ogg pages (~3600 bytes,
+  ~5 chunks/sec). Supports play, pause (kill FFmpeg + save position), resume (re-extract
+  + seek), seek, stop, and prefetch operations.
+
+dependencies:
+  - database
+  - realtime
+  - listener-tracking
+
+refs: []
+rules:
+  - rule-no-direct-sql-interpolation
+
+adrs:
+  - adr-001-c3-adoption
+
+stream-states: [Playing, Paused, Stopped, Processing]
+
+audio-format:
+  codec: Ogg Opus
+  sample-rate: 48kHz
+  channels: stereo
+  bitrate: 160kbps
+  page-duration: 200ms
+  prebuffer: 500ms
+  flush-interval: 500ms
+
+code-map:
+  - packages/server/src/lib/stream-session.ts
+  - packages/server/src/lib/ffmpeg-pipeline.ts
+  - packages/server/src/lib/yt-dlp.ts
+  - packages/server/src/lib/audio-clients.ts
+  - packages/server/src/routes/audio.ts

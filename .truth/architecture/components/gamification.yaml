@@ -1,0 +1,48 @@
+id: gamification
+type: component
+container: api-server
+name: Gamification
+status: active
+
+goal: |
+  Points system with transaction safety, 7 achievement types triggered by game events,
+  and streak tracking for consecutive active days. Points are awarded within db.transaction()
+  with deduplication via ref_id in point_events. Points are clamped at 0 minimum.
+
+dependencies:
+  - database
+
+refs:
+  - ref-hexagonal-architecture
+rules:
+  - rule-no-direct-sql-interpolation
+
+adrs:
+  - adr-001-c3-adoption
+
+point-events:
+  - { reason: song_submitted, delta: "+5", trigger: "Song added to queue" }
+  - { reason: vote_received, delta: "+2", trigger: "Another user votes on your song" }
+  - { reason: song_played, delta: "+10", trigger: "Your song finishes playing" }
+  - { reason: vote_removed, delta: "-2", trigger: "User removes vote from your song" }
+  - { reason: song_suspended_clawback, delta: "-5", trigger: "Your song suspended (5+ flags)" }
+
+achievements:
+  - { type: early_bird, trigger: song_submitted, rule: "First song added today", repeatable: daily }
+  - { type: genre_master, trigger: song_submitted, rule: "5+ distinct genres submitted", repeatable: one-time }
+  - { type: streak_keeper, trigger: daily_reset, rule: "5+ consecutive active days", repeatable: one-time }
+  - { type: crowd_pleaser, trigger: daily_reset, rule: "Top vote-getter today", repeatable: daily }
+  - { type: hot_streak, trigger: daily_reset, rule: "3 consecutive songs ranked top-N by same user", repeatable: daily }
+  - { type: comeback_kid, trigger: daily_reset, rule: "Song in bottom 50% at submission, ends at rank #1", repeatable: daily }
+  - { type: dj_of_week, trigger: weekly_reset, rule: "Top weekly points (Monday only)", repeatable: weekly }
+
+streak:
+  display-threshold: 3
+  rules:
+    - "Submitted today + last_active_date = yesterday → increment streak_days"
+    - "Submitted today + gap > 1 day → reset streak_days = 1"
+    - "Did not submit today → reset streak_days = 0"
+
+code-map:
+  - packages/server/src/lib/points.ts
+  - packages/server/src/lib/achievements.ts

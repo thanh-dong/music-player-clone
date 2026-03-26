@@ -1,0 +1,44 @@
+id: realtime-state
+type: component
+container: web-app
+name: RealtimeState
+status: active
+
+goal: |
+  Dual data freshness strategy: Socket.IO for instant event-driven TanStack Query
+  cache invalidation, with 60-second polling as fallback when Socket.IO is disconnected.
+  Maps 18 Socket.IO events to specific query invalidations. Provides offline detection
+  for UI indicator.
+
+dependencies:
+  - realtime
+
+refs:
+  - ref-realtime-broadcasting
+
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+event-to-invalidation:
+  - { event: "queue:updated", invalidates: [playlist, "dashboard stats"] }
+  - { event: "song:added", invalidates: [playlist, "dashboard stats", "today count"] }
+  - { event: "song:removed", invalidates: [playlist, "dashboard stats"] }
+  - { event: "nowplaying:changed", invalidates: [now-playing, playlist] }
+  - { event: "queue:reset", invalidates: [playlist, "dashboard stats", leaderboard] }
+  - { event: "leaderboard:updated", invalidates: ["leaderboard rankings"] }
+  - { event: "flagged:updated", invalidates: ["flagged songs list"] }
+  - { event: "blacklist:updated", invalidates: ["blacklisted songs", "blocked genres"] }
+  - { event: "users:updated", invalidates: ["users list"] }
+
+query-config:
+  staleTime: 60000
+  refetchOnWindowFocus: false
+  fallback-polling: 60s
+
+code-map:
+  - packages/web/src/lib/socket.ts
+  - packages/web/src/hooks/useRealtimeQueue.ts
+  - packages/web/src/lib/query-client.ts
+  - packages/web/src/lib/query-utils.ts

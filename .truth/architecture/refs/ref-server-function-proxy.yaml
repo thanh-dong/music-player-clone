@@ -1,0 +1,38 @@
+id: ref-server-function-proxy
+type: ref
+name: Server Function Proxy (forwardToServer)
+
+goal: |
+  All writes from the web app must proxy through server functions to the API server.
+  The web app never writes to the database directly. This maintains the API server
+  as the single source of truth for all mutations.
+
+choice: |
+  TanStack Start createServerFn() with Zod input validation, forwarding via
+  forwardToServer() which sends HTTP POST to http://localhost:3001/internal/{path}
+  with X-Internal-Secret header and session token from cookie.
+
+why: |
+  Single writer pattern ensures data consistency. The API server owns all validation,
+  authorization, side effects (broadcasts, points, achievements), and database writes.
+  The web server is a thin proxy that just validates input shape and forwards.
+
+applies-to:
+  - server-functions
+  - http-api
+
+golden-example: |
+  export const addSong = createServerFn({ method: "POST" })
+    .inputValidator(z.object({ youtube_url: z.string() }))
+    .handler(async ({ data }) => {
+      return forwardToServer<SongWithVotes>("/songs/add", {
+        ...data,
+        session_token: await getSessionToken(),
+      });
+    });
+
+anti-patterns:
+  - "Web app importing database modules directly"
+  - "Web app making SQL queries"
+  - "Calling forwardToServer from browser-side code (it runs on SSR only)"
+  - "Skipping Zod validation in createServerFn"

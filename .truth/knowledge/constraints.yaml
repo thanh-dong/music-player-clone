@@ -1,0 +1,62 @@
+constraints:
+  technical:
+    - id: con-001
+      description: SQLite single-writer — WAL mode allows concurrent reads but only one writer at a time
+      impacts: [database]
+
+    - id: con-002
+      description: yt-dlp audio URLs expire — must extract fresh URL for each playback
+      impacts: [audio-pipeline, queue-engine]
+
+    - id: con-003
+      description: Bun runtime required for server (bun:sqlite, bun:test)
+      impacts: [database, http-api]
+
+    - id: con-004
+      description: Web Audio API requires user gesture before first playback (browser policy)
+      impacts: [audio-player]
+
+    - id: con-005
+      description: Socket.IO requires sticky sessions for horizontal scaling
+      impacts: [realtime]
+
+    - id: con-006
+      description: YouTube Data API has daily quota (10,000 units). Search costs 100 units.
+      impacts: [queue-engine]
+
+    - id: con-007
+      description: Slack OAuth redirect must use exact registered URL (127.0.0.1, not localhost)
+      impacts: [auth]
+
+    - id: con-008
+      description: Internal API routes must be localhost-only, never exposed externally
+      impacts: [http-api]
+
+    - id: con-009
+      description: FFmpeg must be available in PATH for audio pipeline to function
+      impacts: [audio-pipeline]
+
+    - id: con-010
+      description: TanStack Router auto-generates routeTree.gen.ts — never edit manually
+      impacts: [pages]
+
+  business:
+    - id: con-011
+      description: Daily song limit is 5 per user (waived for admins)
+      impacts: [queue-engine]
+
+    - id: con-012
+      description: Flag threshold default is 5 — 5 flags = automatic suspension
+      impacts: [http-api, queue-engine]
+
+    - id: con-013
+      description: Daily queue reset at midnight HCM timezone (UTC+7)
+      impacts: [queue-engine]
+
+    - id: con-014
+      description: Lucky skip resets weekly (one skip per user per week)
+      impacts: [gamification]
+
+    - id: con-015
+      description: Points are immutable — tracked as ledger events, never decremented directly
+      impacts: [gamification]

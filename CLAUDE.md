@@ -1,3 +1,24 @@
+## Source of Truth
+
+**Before modifying ANY file, read the relevant context from `.truth/`:**
+
+1. Check `.truth/architecture/code-map.yaml` — find which component owns the file
+2. Read the component YAML in `.truth/architecture/components/` — understand goal, dependencies, refs, rules
+3. Read applicable refs in `.truth/architecture/refs/` — follow the patterns (golden examples)
+4. Read applicable rules in `.truth/architecture/rules/` — follow the standards
+5. If UI-related, read `.truth/behavior/apps/silentiumfm.sft.yaml` — check screen specs, events, states
+6. Check `.truth/knowledge/glossary.yaml` for domain terminology
+7. Check `.truth/knowledge/constraints.yaml` for technical/business limits
+
+**When making changes:**
+- New file? Update `.truth/architecture/code-map.yaml` to assign it to a component.
+- Architecture change? Create ADR in `.truth/architecture/adrs/`.
+- New screen or flow? Update `.truth/behavior/`.
+- New cross-cutting pattern? Create ref in `.truth/architecture/refs/`.
+- New standard? Create rule in `.truth/architecture/rules/`.
+
+Master index: `.truth/index.yaml`
+
 ## Project
 
 Music Player (SilentiumFM) is a team music voting and queue management web app. Members submit YouTube songs, vote on the queue, and top-voted songs play via server-side audio streaming (yt-dlp + FFmpeg → Ogg Opus). Includes gamification (points, achievements, streaks, leaderboard), admin broadcast controls, demo mode with guided tours, Slack integration, and real-time updates.

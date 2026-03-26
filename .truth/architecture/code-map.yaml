@@ -1,0 +1,136 @@
+# File → Component mapping
+# Every source file should belong to exactly one component
+
+mappings:
+  http-api:
+    - packages/server/src/routes/**
+    - packages/server/src/lib/validate.ts
+
+  database:
+    - packages/server/src/lib/db.ts
+    - packages/server/src/lib/db-schema.ts
+    - packages/server/src/lib/demo-db.ts
+    - packages/server/src/lib/demo-seed-data.ts
+
+  realtime:
+    - packages/server/src/lib/io.ts
+    - packages/server/src/lib/broadcast.ts
+
+  audio-pipeline:
+    - packages/server/src/lib/stream-session.ts
+    - packages/server/src/lib/ffmpeg-pipeline.ts
+    - packages/server/src/lib/yt-dlp.ts
+    - packages/server/src/lib/audio-clients.ts
+    - packages/server/src/lib/audio-extraction.ts
+    - packages/server/src/lib/audio-streaming.ts
+    - packages/server/src/lib/audio-prefetch.ts
+    - packages/server/src/lib/fmp4-parser.ts
+    - packages/server/src/lib/fmp4-codec-detect.ts
+    - packages/server/src/lib/ogg-parser.ts
+    - packages/server/src/routes/audio.ts
+
+  auth:
+    - packages/server/src/lib/middleware.ts
+    - packages/server/src/lib/config.ts
+    - packages/server/src/lib/cookie-manager.ts
+
+  gamification:
+    - packages/server/src/lib/points.ts
+    - packages/server/src/lib/achievements.ts
+
+  queue-engine:
+    - packages/server/src/lib/add-song.ts
+    - packages/server/src/lib/now-playing.ts
+    - packages/server/src/lib/audio-advance.ts
+    - packages/server/src/lib/reset-scheduler.ts
+    - packages/server/src/lib/reset-notifications.ts
+    - packages/server/src/lib/playback-schedule.ts
+    - packages/server/src/lib/youtube.ts
+    - packages/server/src/lib/youtube-metadata.ts
+    - packages/server/src/lib/youtube-search.ts
+
+  slack-integration:
+    - packages/server/src/lib/slack-notify.ts
+    - packages/server/src/lib/slack-verify.ts
+    - packages/server/src/routes/slack.ts
+
+  listener-tracking:
+    - packages/server/src/lib/listener-tracking.ts
+    - packages/server/src/lib/listener-identity.ts
+
+  server-functions:
+    - packages/web/src/lib/internal-api.ts
+    - packages/web/src/lib/admin.ts
+    - packages/web/src/lib/auth.ts
+    - packages/web/src/lib/blacklist.ts
+    - packages/web/src/lib/flags.ts
+    - packages/web/src/lib/history.ts
+    - packages/web/src/lib/leaderboard.ts
+    - packages/web/src/lib/playlist.ts
+    - packages/web/src/lib/profile.ts
+    - packages/web/src/lib/reactions.ts
+    - packages/web/src/lib/skips.ts
+    - packages/web/src/lib/songs.ts
+    - packages/web/src/lib/voting.ts
+    - packages/web/src/lib/youtube.ts
+    - packages/web/src/lib/feature-requests.ts
+    - packages/web/src/lib/feature-flags.ts
+    - packages/web/src/lib/user-playlists.ts
+    - packages/web/src/lib/muted-songs.ts
+    - packages/web/src/lib/voice-bot.ts
+
+  audio-player:
+    - packages/web/src/hooks/useAudioPlayer.ts
+    - packages/web/src/hooks/useAudioStream.ts
+    - packages/web/src/hooks/usePlayController.ts
+    - packages/web/src/hooks/useStreamProgress.ts
+    - packages/web/src/hooks/useMediaSession.ts
+    - packages/web/src/components/AudioPlayer.tsx
+    - packages/web/src/components/NowPlayingBar.tsx
+    - packages/web/src/components/SeekProgressBar.tsx
+    - packages/web/src/components/VolumeControl.tsx
+    - packages/web/src/lib/audio-autostart.ts
+    - packages/web/src/lib/opus-decoder-factory.ts
+    - packages/web/src/lib/volume.ts
+    - packages/web/src/lib/play-animation-guard.ts
+    - packages/web/src/contexts/NowPlayingContext.tsx
+
+  realtime-state:
+    - packages/web/src/lib/socket.ts
+    - packages/web/src/hooks/useRealtimeQueue.ts
+    - packages/web/src/hooks/useListeners.ts
+    - packages/web/src/hooks/useListenerCount.ts
+    - packages/web/src/lib/listener-store.ts
+    - packages/web/src/lib/query-client.ts
+    - packages/web/src/lib/query-utils.ts
+    - packages/web/src/lib/batched-invalidation.ts
+
+  pages:
+    - packages/web/src/routes/**
+    - packages/web/src/router.tsx
+
+  ui-components:
+    - packages/web/src/components/**
+    - packages/web/src/lib/format.ts
+    - packages/web/src/lib/avatar.ts
+    - packages/web/src/utils/cn.ts
+
+  demo-mode:
+    - packages/web/src/lib/demo.ts
+    - packages/web/src/lib/guided-demo-context.tsx
+    - packages/web/src/lib/guided-demo-flows.ts
+    - packages/web/src/lib/guided-demo-helpers.ts
+    - packages/web/src/components/DemoBanner.tsx
+    - packages/web/src/components/GuidedDemoDriver.tsx
+    - packages/web/src/components/GuidedDemoFlowPicker.tsx
+
+unmapped:
+  - packages/shared/src/**          # shared library, not a component
+  - packages/server/src/index.ts    # entry point
+  - packages/server/src/lib/time.ts # shared utility
+  - packages/load-test/**           # load testing
+  - e2e/**                          # end-to-end tests
+  - scripts/**                      # utility scripts
+  - docker/**                       # Docker config
+  - docs/**                         # documentation
+  - designs/**                      # design files

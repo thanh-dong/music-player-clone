@@ -1,0 +1,37 @@
+id: ref-hexagonal-architecture
+type: ref
+name: Hexagonal Architecture (Domain Isolation)
+
+goal: |
+  Enforce strict domain boundaries in the server. Each domain (music, game, etc.)
+  is a self-contained module under packages/server/src/domains/. Domains communicate
+  only through /internal/* HTTP routes — never by importing each other's code or
+  querying each other's tables.
+
+choice: |
+  Domains are isolated modules exporting Hono sub-apps, mounted at /internal/{domain}/*.
+  Cross-domain communication uses internal HTTP routes with X-Internal-Secret auth.
+  Each domain owns its own database tables, migrations, types, and routes.
+
+why: |
+  Prevents coupling between domains. A domain can be refactored, tested, or replaced
+  without affecting others. Database schema ownership prevents migration conflicts.
+  Internal HTTP routes create explicit, documented contracts between domains.
+
+applies-to:
+  - http-api
+  - database
+  - queue-engine
+
+golden-example: |
+  // RIGHT — game calls music's API
+  const res = await fetch(`${SERVER_URL}/internal/music/songs/${songId}`, {
+    headers: { "x-internal-secret": INTERNAL_API_SECRET },
+  });
+
+anti-patterns:
+  - "Import from another domain's directory (domains/game/ importing domains/music/lib/)"
+  - "Query another domain's database tables directly (SELECT FROM songs in game domain)"
+  - "Add columns to another domain's tables (game adding columns to songs table)"
+  - "Share domain-specific types outside the domain (put in @music-player/shared instead)"
+  - "Modify another domain's db/schema.ts migrations"

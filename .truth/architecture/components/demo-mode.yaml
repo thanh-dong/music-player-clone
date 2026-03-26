@@ -1,0 +1,55 @@
+id: demo-mode
+type: component
+container: web-app
+name: DemoMode
+status: active
+
+goal: |
+  Isolated demo environment with guided tours for product demonstrations. Combines
+  server-side demo database isolation with client-side tour overlays using driver.js.
+  6 guided tour flows. State machine manages tour lifecycle with session persistence
+  via sessionStorage.
+
+dependencies:
+  - server-functions
+  - realtime-state
+  - ui-components
+
+refs:
+  - ref-demo-isolation
+
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+state-machine:
+  states: [Idle, PickerOpen, FlowActive]
+  transitions:
+    - { from: Idle, to: PickerOpen, event: OPEN_PICKER }
+    - { from: PickerOpen, to: Idle, event: CLOSE_PICKER }
+    - { from: PickerOpen, to: FlowActive, event: START_FLOW }
+    - { from: FlowActive, to: FlowActive, event: "NEXT_STEP / PREV_STEP" }
+    - { from: FlowActive, to: Idle, event: EXIT }
+
+server-side:
+  - "Start: resets in-memory SQLite DB, seeds with demo data (4 users, 13 songs)"
+  - "Request routing: authMiddleware() detects is_demo, wraps in runWithDb(demoDb)"
+  - "Socket.IO: demo clients join 'demo' room, receive isolated events"
+  - "Stop: clears is_demo flag, resumes normal operation"
+
+client-side:
+  - "DemoBanner: yellow indicator showing demo mode is active"
+  - "Socket.IO: reconnects with ?demo=true for room-scoped events"
+  - "Guided tours: driver.js highlights page elements with popovers"
+  - "Session persistence: selected flow stored in sessionStorage"
+
+guided-flows: 6
+
+code-map:
+  - packages/web/src/lib/guided-demo-context.tsx
+  - packages/web/src/lib/guided-demo-flows.ts
+  - packages/web/src/lib/demo.ts
+  - packages/web/src/components/GuidedDemoDriver.tsx
+  - packages/web/src/components/GuidedDemoFlowPicker.tsx
+  - packages/web/src/components/DemoBanner.tsx

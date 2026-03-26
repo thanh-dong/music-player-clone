@@ -1,0 +1,30 @@
+id: rule-validate-helper
+type: rule
+name: Use validate() Helper for Input Validation
+
+goal: |
+  Ensure consistent input validation across all API route handlers using the
+  tuple-return validate<T>() helper with Zod schemas.
+
+rule: |
+  All API route handlers that accept input MUST use the validate<T>() helper
+  with a Zod schema. The helper returns a tuple [data, error] — destructure it
+  and return the error response immediately if validation fails. Never parse
+  request bodies manually or skip validation.
+
+golden-example: |
+  // Correct: use validate helper
+  app.post("/internal/songs/add", authMiddleware(), async (c) => {
+    const [data, error] = await validate(addSongSchema, c);
+    if (error) return error; // 400 with { success: false, error }
+    // Use validated data...
+  });
+
+anti-patterns:
+  - "Parsing c.req.json() directly without validation"
+  - "Using try/catch around JSON.parse instead of validate()"
+  - "Defining ad-hoc validation logic instead of Zod schemas"
+  - "Ignoring the error return from validate()"
+
+applies-to:
+  - http-api

@@ -1,0 +1,71 @@
+id: pages
+type: component
+container: web-app
+name: Pages
+status: active
+
+goal: |
+  All route pages organized by TanStack Router file conventions. Protected routes
+  live under _app/ (requires authentication). The app shell provides sidebar navigation,
+  NowPlayingBar (fixed bottom), auth guard, demo banner, offline indicator, admin
+  broadcast controls, and guided demo overlay.
+
+dependencies:
+  - server-functions
+  - ui-components
+  - realtime-state
+  - audio-player
+  - demo-mode
+
+refs: []
+
+rules: []
+
+adrs:
+  - adr-001-c3-adoption
+
+routes:
+  public:
+    - { path: /login, file: login.tsx, purpose: "Slack OAuth login with branding" }
+    - { path: /auth/slack, file: auth/slack.tsx, purpose: "Redirect to Slack OAuth" }
+    - { path: /auth/callback, file: auth/callback.tsx, purpose: "Exchange code → session cookie" }
+    - { path: /auth/dev-login, file: auth/dev-login.tsx, purpose: "Dev-only bypass (no Slack)" }
+  protected:
+    - { path: /, file: _app/index.tsx, purpose: "Dashboard (stats, queue, add song)" }
+    - { path: /leaderboard, file: _app/leaderboard.tsx, purpose: "Leaderboard with period tabs and achievements" }
+    - { path: /history, file: _app/history.tsx, purpose: "Song history by date" }
+    - { path: /devtool, file: _app/devtool.tsx, purpose: "DevTool / Demo mode control" }
+  admin:
+    - { path: /admin, file: _app/admin/index.tsx, purpose: "Admin dashboard overview" }
+    - { path: /admin/users, file: _app/admin/users.tsx, purpose: "User management, toggle admin" }
+    - { path: /admin/blacklist, file: _app/admin/blacklist.tsx, purpose: "Block songs and genres" }
+    - { path: /admin/flagged, file: _app/admin/flagged.tsx, purpose: "Review and resolve suspended songs" }
+    - { path: /admin/extension, file: _app/admin/extension.tsx, purpose: "Browser extension setup guide" }
+
+app-shell:
+  file: _app.tsx
+  features:
+    - Sidebar navigation
+    - NowPlayingBar (fixed bottom)
+    - Auth guard (redirect to /login if no session)
+    - Demo banner (when in demo mode)
+    - Offline indicator (when Socket.IO disconnected)
+    - Admin broadcast controls (lazy-loaded for admins)
+    - Guided demo overlay (lazy-loaded in demo mode)
+
+code-map:
+  - packages/web/src/routes/__root.tsx
+  - packages/web/src/routes/login.tsx
+  - packages/web/src/routes/auth/slack.tsx
+  - packages/web/src/routes/auth/callback.tsx
+  - packages/web/src/routes/auth/dev-login.tsx
+  - packages/web/src/routes/_app.tsx
+  - packages/web/src/routes/_app/index.tsx
+  - packages/web/src/routes/_app/leaderboard.tsx
+  - packages/web/src/routes/_app/history.tsx
+  - packages/web/src/routes/_app/devtool.tsx
+  - packages/web/src/routes/_app/admin/index.tsx
+  - packages/web/src/routes/_app/admin/users.tsx
+  - packages/web/src/routes/_app/admin/blacklist.tsx
+  - packages/web/src/routes/_app/admin/flagged.tsx
+  - packages/web/src/routes/_app/admin/extension.tsx

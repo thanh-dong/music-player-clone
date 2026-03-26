@@ -1,0 +1,36 @@
+id: adr-001
+type: adr
+name: Adopt C3 Architecture Documentation
+status: accepted
+date: 2026-03-05
+authors: [team]
+
+goal: |
+  Establish consistent architecture documentation for SilentiumFM
+  as the codebase grows across 3 packages, 13 tables, 45+ API endpoints,
+  14 Socket.IO events, and a server-side audio streaming pipeline.
+
+context: |
+  Team uses C3 (Context-Container-Component) documentation across multiple
+  projects (auth-mod, music-bot, gen-barcode, pvs-core, docliq-app) as a
+  standard approach. This is a subset of the C4 Model by Simon Brown,
+  excluding the Code level which is handled directly in the codebase.
+
+options:
+  - name: C3 (Context-Container-Component)
+    pros: [consistent with team standard, multi-zoom-level understanding, GitHub-native Mermaid]
+    cons: [20+ markdown files to maintain, drift risk]
+  - name: Ad-hoc docs
+    pros: [no overhead]
+    cons: [inconsistent, hard to navigate, no standard]
+
+decision: C3
+why: |
+  Consistent with team's established standard across 5+ projects.
+  New TMs can understand system at multiple zoom levels.
+  Component boundaries clarify where to add new functionality.
+
+impact:
+  components: [all]
+
+superseded-by: null
