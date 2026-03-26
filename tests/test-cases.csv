@@ -1,0 +1,175 @@
+Fixture,,,,,
+SilentiumFM QC,docs/qc/guideline.md,,,,
+,,,,,
+TESTCASE,,,,,
+ID,Title,Pre-Conditions,Description,Steps,Expected Result
+AUTHENTICATION (Slack OAuth),,,,,
+----- INVALID -----,,,,,
+TC-001,Access dashboard without login,User is not logged in,Verify unauthenticated users cannot access protected pages,Navigate to https://127.0.0.1:3000/,User is redirected to /login
+TC-002,Access history without login,User is not logged in,Verify /history is protected,Navigate to /history,User is redirected to /login
+TC-003,Access leaderboard without login,User is not logged in,Verify /leaderboard is protected,Navigate to /leaderboard,User is redirected to /login
+TC-004,Access admin page as regular user,User is logged in as a regular (non-admin) user,Verify admin pages are inaccessible to regular users,Navigate to /admin,User is redirected or shown a 403 error
+TC-005,Access admin users page as regular user,User is logged in as a regular user,Verify /admin/users is restricted to admins only,Navigate to /admin/users,User is redirected or shown a 403 error
+TC-006,Session expired after 8 hours of inactivity,"User is logged in, 8 hours have passed without any activity",Verify session expires correctly after the configured duration,"Wait for session to expire | Attempt to navigate to /","User is redirected to /login"
+----- VALID -----,,,,,
+TC-007,Login via Slack OAuth successfully,User has a valid Slack account in the workspace,Verify a user can complete the Slack OAuth login flow and land on the dashboard,"Navigate to /login | Click Login with Slack | Approve OAuth on Slack | Return to app",User lands on the dashboard (/) with their name/avatar shown
+TC-008,Unauthenticated redirect to login,User is not logged in,Verify redirect works for all protected routes,"Navigate to / without a session","User is redirected to /login page"
+TC-009,Session auto-renews when under 1 hour remains,"User is logged in, session expiry is less than 1 hour away",Verify session is silently renewed before expiry,Navigate to any protected page,Session is renewed; user remains logged in without interruption
+,,,,,
+SONG SUBMISSION,,,,,
+----- INVALID -----,,,,,
+TC-010,Submit 6th song in a single day,"User is logged in, user has already submitted 5 songs today",Verify the daily submission limit of 5 songs is enforced,"Navigate to / | Paste a valid YouTube URL | Click Submit","Error message shown indicating daily limit (5 songs) has been reached"
+TC-011,Submit a blacklisted song,User is logged in; the target YouTube video has been blacklisted by an admin,Verify blacklisted songs cannot be submitted,"Navigate to / | Paste the blacklisted YouTube URL | Wait for preview | Click Submit","Error message shown indicating the song is blacklisted"
+TC-012,Submit a duplicate URL already in today's queue,"User is logged in, the target song is already in today's active queue",Verify duplicate submissions to today's queue are rejected,"Navigate to / | Paste a YouTube URL already in the queue | Wait for preview | Click Submit","Error message shown indicating the song is already in the queue"
+TC-013,Submit an invalid YouTube URL,User is logged in,Verify non-YouTube or malformed URLs are rejected,"Navigate to / | Paste a non-YouTube URL (e.g. https://example.com) | Click Submit","Validation error shown; song is not added to the queue"
+TC-014,Submit a song of a blocked genre,"User is logged in, a genre (e.g. Metal) is blocked by admin, YouTube API key is configured",Verify songs of blocked genres are rejected,"Navigate to / | Paste a YouTube URL for a Metal song | Wait for preview | Click Submit","Error message shown indicating the genre is blocked"
+----- VALID -----,,,,,
+TC-015,Submit a valid YouTube URL,User is logged in,Verify a valid YouTube URL adds the song to the queue,"Navigate to / | Paste a valid YouTube URL | Wait 600ms for preview to load | Click Submit","Song appears in the queue with correct title and thumbnail"
+TC-016,Preview shows correct metadata before submit,User is logged in,Verify song preview displays title and duration before submission,"Navigate to / | Paste a valid YouTube URL | Wait 600ms for debounce","Preview shows correct song title, thumbnail, and duration"
+TC-017,Queue updates in real-time after submission,"Two users are logged in, each in separate browser sessions",Verify song submission triggers real-time queue update for all users,"User A submits a valid song | Switch to User B's session","User B's queue updates within 2 seconds without page refresh"
+TC-018,Points awarded after song submission,User is logged in,Verify +5 points are awarded when a song is submitted,"Navigate to / | Note current points | Submit a valid YouTube URL","User's points increase by 5 after submission"
+,,,,,
+VOTING,,,,,
+----- INVALID -----,,,,,
+TC-019,Vote on own song (if restricted),User is logged in; the song in the queue was submitted by the current user,Verify self-voting behaviour matches business rules,"Navigate to / | Find own song in the queue | Click the vote button","Behaviour matches spec (vote accepted or rejected per business rules)"
+----- VALID -----,,,,,
+TC-020,Vote on a song increases vote count,"User is logged in, at least one song is in the queue",Verify voting increments the vote counter on the song,"Navigate to / | Find a song in the queue | Note the vote count | Click the vote button","Vote count on the song increases by 1"
+TC-021,Toggle vote off (unvote),"User is logged in, user has already voted on a song",Verify clicking vote again removes the vote,"Navigate to / | Find a song the user has voted on | Click the vote button again","Vote count decreases by 1; vote indicator is removed"
+TC-022,Queue reorders by vote count after voting,"User is logged in, at least two songs are in the queue with different vote counts",Verify songs are sorted highest-votes-first in real-time,"Navigate to / | Vote on a lower-ranked song until it exceeds a higher-ranked song's count","Queue reorders so the song with more votes appears higher"
+TC-023,Song owner receives +2 points per vote,"Two users are logged in; User B has a song in the queue",Verify vote points are credited to the song owner,"Log in as User A | Note User B's current points | Vote on User B's song","User B's points increase by 2"
+TC-024,Voting updates real-time for all users,"Two users are logged in in separate sessions",Verify vote changes are broadcast via Socket.IO,"User A votes on a song | Switch to User B's session","User B sees the updated vote count within 2 seconds without page refresh"
+,,,,,
+NOW PLAYING & AUDIO STREAMING,,,,,
+----- INVALID -----,,,,,
+TC-025,Audio does not play when no song is active,User is logged in; no song is currently streaming,Verify now-playing bar is empty or hidden when nothing is playing,Navigate to /,"Now Playing bar is not shown or shows an empty state"
+----- VALID -----,,,,,
+TC-026,Now Playing bar shows current song,User is logged in; admin has started a song,Verify the now-playing bar displays the correct song info,Navigate to / while a song is streaming,"Now Playing bar shows song title and thumbnail"
+TC-027,Audio plays through the browser,User is logged in; admin has started a song,Verify audio is audible when a song is streaming,Navigate to / while a song is streaming; ensure device volume is on,Audio is heard through the browser
+TC-028,Progress bar reflects playback position,User is logged in; a song is currently playing,Verify the progress indicator tracks playback in real-time,Observe the progress bar while a song plays,Progress bar advances continuously matching the song's elapsed time
+TC-029,Next song auto-advances when current song finishes,"User is logged in; admin has started the first song, a second song is in the queue",Verify automatic song advancement at end of track,Wait for the currently playing song to finish,"The next song in the queue starts playing automatically without admin intervention"
+TC-030,Playback is synchronized across multiple users,"Two users are logged in in separate sessions, admin is streaming a song",Verify all clients hear the same song at roughly the same position,"Open the app in two browser sessions | Both show the Now Playing bar","Both sessions display the same song and an approximately matching playback position"
+,,,,,
+FLAGGING SONGS,,,,,
+----- INVALID -----,,,,,
+TC-031,Unflag a song the user has not flagged,"User is logged in, user has not flagged the target song",Verify the unflag action is only available for the user's own flags,Attempt to unflag a song the user did not flag,Unflag option is not available or does nothing
+----- VALID -----,,,,,
+TC-032,Flag a song increases flag count,"User is logged in, a song is in the queue and has not been flagged by this user",Verify flagging a song increments the flag counter,"Navigate to / | Find a song in the queue | Click Flag | Optionally enter a reason | Confirm","Flag count on the song increases by 1"
+TC-033,Unflag a previously flagged song,"User is logged in, user has already flagged the target song",Verify a user can remove their own flag,"Navigate to / | Find the song the user flagged | Click Unflag","Flag count decreases by 1; user's flag is removed"
+TC-034,5 flags auto-suspend the song,"User is logged in, a song has 4 existing flags from other users",Verify auto-suspension triggers at the 5-flag threshold,"Flag the target song (5th flag) | Check the queue","Song status changes to suspended; song disappears from the active queue"
+TC-035,Suspended song removed from active queue,"Admin is logged in, a song has been auto-suspended",Verify suspended songs are no longer shown to regular users in the main queue,Check the main queue after a song is auto-suspended,The suspended song does not appear in the active queue
+TC-036,Admin can view suspended songs in Flagged page,Admin is logged in; at least one song has been suspended,Verify the Flagged admin page lists suspended songs,Navigate to /admin/flagged,Suspended songs are listed with flag count and reasons
+TC-037,Admin reinstates a flagged song,"Admin is logged in, a suspended song is shown in /admin/flagged",Verify admin can restore a suspended song to the active queue,"Navigate to /admin/flagged | Select a suspended song | Click Reinstate","Song is restored to the active queue; song status is no longer suspended"
+TC-038,Admin permanently removes a flagged song,"Admin is logged in, a suspended song is shown in /admin/flagged",Verify admin can permanently delete a flagged song,"Navigate to /admin/flagged | Select a suspended song | Click Remove permanently","Song is permanently deleted; it no longer appears in queue or flagged list"
+TC-039,Song owner loses 5 points on suspension,"Two users; User B owns a song that User A (and 4 others) will flag to suspension",Verify -5 points are deducted from the song owner when their song is suspended,"Note User B's current points | Have 5 users flag User B's song until it is suspended","User B's points decrease by 5"
+,,,,,
+LUCKY SKIP,,,,,
+----- INVALID -----,,,,,
+TC-040,Skip button is disabled after weekly skip is used,"User is logged in, user has already used their one weekly skip",Verify skip cannot be used more than once per week,Navigate to / and check a song's skip option,Skip button is disabled or hidden for all songs for the rest of the week
+----- VALID -----,,,,,
+TC-041,Use skip removes song from queue,"User is logged in, user has not used their weekly skip, at least one song is in the queue",Verify using the weekly skip removes the target song,"Navigate to / | Find a song in the queue | Click Lucky Skip | Confirm","Song is removed from the queue; user's skip is consumed for the week"
+TC-042,Skip resets at the start of a new week,"User is logged in, user used their skip last week",Verify the skip quota refreshes weekly,At the start of a new week navigate to /,Skip button is enabled again for the user
+,,,,,
+GAMIFICATION (Points & Achievements),,,,,
+----- INVALID -----,,,,,
+TC-043,No points awarded for duplicate or rejected submission,User is logged in,Verify points are not awarded when a submission fails,"Navigate to / | Submit a duplicate or blacklisted URL","No points change; error message is shown"
+----- VALID -----,,,,,
+TC-044,+5 points awarded for submitting a song,User is logged in,Verify the correct point reward is given for a successful song submission,"Navigate to / | Note current points | Submit a valid YouTube URL","Points increase by exactly 5"
+TC-045,+2 points awarded to owner when their song receives a vote,"Two users logged in; User B has a song in the queue",Verify the song owner receives the correct vote reward,"Note User B's current points | Log in as User A | Vote on User B's song","User B's points increase by 2"
+TC-046,+10 points awarded when a song is played,"User is logged in; admin starts playing the user's song",Verify the song owner receives points when their song is broadcast,Admin plays the user's song via broadcast controls,Song owner's points increase by 10
+TC-047,-5 points deducted when song is suspended,"User B owns a song; 5 users flag it to suspension",Verify the point penalty is applied on auto-suspension,"Note User B's current points | Have 5 users flag User B's song","User B's points decrease by 5"
+TC-048,Achievements display on the leaderboard page,User is logged in; at least one user has earned an achievement,Verify achievement badges are visible alongside user rankings,Navigate to /leaderboard,Achievement badges are shown next to the users who earned them
+TC-049,Streak counter displays after 3 or more consecutive days,"User is logged in, user has participated for 3+ consecutive days",Verify streak counter appears at the correct threshold,Navigate to / or /leaderboard,Streak counter shows the correct number of consecutive participation days
+,,,,,
+LEADERBOARD,,,,,
+----- INVALID -----,,,,,
+TC-050,Leaderboard shows maximum 20 users,More than 20 users exist in the system,Verify the leaderboard is capped at 20 entries,Navigate to /leaderboard,Only the top 20 users are listed regardless of total user count
+----- VALID -----,,,,,
+TC-051,Switch between week / month / all-time tabs,User is logged in,Verify each time-period tab shows different ranking data,"Navigate to /leaderboard | Click Week tab | Note rankings | Click Month tab | Note rankings | Click All-time tab","Rankings differ appropriately between the three periods"
+TC-052,Top 20 users are displayed correctly,User is logged in; at least one user has points,Verify the leaderboard shows correct user rankings in descending order,Navigate to /leaderboard,Users are listed in descending point order; positions are correct
+TC-053,Leaderboard updates in real-time when rankings change,"Two users in separate sessions; User A will vote causing a ranking change",Verify leaderboard reflects point changes without page refresh,"User A votes on User B's song | Switch to another session viewing /leaderboard","Leaderboard ranking updates within 2 seconds"
+,,,,,
+HISTORY,,,,,
+----- INVALID -----,,,,,
+TC-054,History shows at most 30 past dates,More than 30 days of history exist in the database,Verify the history page does not show more than 30 dates,Navigate to /history,At most 30 past dates are shown in the date list
+----- VALID -----,,,,,
+TC-055,View list of past dates on history page,User is logged in; at least one daily reset has occurred,Verify past dates are listed on the history page,Navigate to /history,A list of past dates (up to 30) is displayed
+TC-056,Select a date and see songs from that day,"User is logged in, history page has at least one past date",Verify clicking a past date shows the songs played on that day,"Navigate to /history | Click on a past date","Songs that were played on the selected date are displayed"
+,,,,,
+ADMIN: USER MANAGEMENT,,,,,
+----- INVALID -----,,,,,
+TC-057,Regular user cannot access admin user management page,User is logged in as a regular user,Verify /admin/users is inaccessible to non-admins,Navigate to /admin/users,User is redirected or shown a 403 error
+----- VALID -----,,,,,
+TC-058,Admin sees all registered users,Admin is logged in,Verify the user management page lists all users in the system,Navigate to /admin/users,All registered users are listed with their name and current role
+TC-059,Admin grants admin access to a regular user,"Admin is logged in, target user is currently a regular user",Verify admin can promote a user to admin,"Navigate to /admin/users | Find the target user | Toggle admin on | Confirm","Target user's role changes to admin; they can now access admin pages"
+TC-060,Admin revokes admin access from another admin,"Admin is logged in, a second admin exists",Verify admin can demote another admin to regular user,"Navigate to /admin/users | Find the second admin | Toggle admin off | Confirm","Second admin's role changes to regular user; they can no longer access admin-only pages"
+,,,,,
+ADMIN: BLACKLIST MANAGEMENT,,,,,
+----- INVALID -----,,,,,
+TC-061,Submit a blacklisted song is rejected,"User is logged in, a song has been blacklisted by admin",Verify a blacklisted song cannot be submitted via the web app,"Navigate to / | Paste the blacklisted video URL | Wait for preview | Click Submit","Error message indicates the song is blacklisted; it is not added to the queue"
+TC-062,Submit a song of a blocked genre is rejected,"User is logged in, a genre has been blocked, YouTube API key is configured",Verify songs of a blocked genre cannot be submitted,"Navigate to / | Paste URL of a song matching the blocked genre | Wait for preview | Click Submit","Error message indicates the genre is blocked; song is not added"
+----- VALID -----,,,,,
+TC-063,Admin blacklists a song and it disappears from queue,"Admin is logged in, the target song is currently in the active queue",Verify blacklisting a song immediately removes it from the queue,"Navigate to /admin/blacklist | Add the song's YouTube ID | Confirm","Song disappears from the active queue"
+TC-064,Admin blocks a genre prevents new submissions,"Admin is logged in, YouTube API key is configured",Verify blocking a genre prevents future submissions matching that genre,"Navigate to /admin/blacklist | Select a genre (e.g. Metal) | Block it","Attempting to submit a Metal song returns a blocked-genre error"
+TC-065,Admin unblocks a genre allows submissions again,"Admin is logged in, a genre is currently blocked",Verify unblocking restores submission ability for that genre,"Navigate to /admin/blacklist | Find the blocked genre | Unblock it | Attempt to submit a song of that genre","Song submission succeeds; genre is no longer blocked"
+TC-066,Admin removes a song from the blacklist,"Admin is logged in, a song is in the blacklist",Verify removing a song from the blacklist allows it to be submitted again,"Navigate to /admin/blacklist | Find the blacklisted song | Remove it | Attempt to submit the same song URL","Song can now be submitted successfully"
+,,,,,
+ADMIN: FLAGGED SONGS,,,,,
+----- INVALID -----,,,,,
+TC-067,Regular user cannot access admin flagged page,User is logged in as a regular user,Verify /admin/flagged is restricted to admins,Navigate to /admin/flagged,User is redirected or shown a 403 error
+----- VALID -----,,,,,
+TC-068,Admin sees list of suspended/flagged songs,Admin is logged in; at least one song has been flagged/suspended,Verify the flagged admin page lists all suspended songs,Navigate to /admin/flagged,All suspended songs are listed with flag counts
+TC-069,Admin views flag details for a song,"Admin is logged in, a song has been flagged by multiple users",Verify admin can see who flagged a song and the reasons provided,"Navigate to /admin/flagged | Click a flagged song","Flag details are shown: number of flags, flagging users, and their reasons"
+TC-070,Admin reinstates a flagged song to the active queue,"Admin is logged in, a suspended song is shown in /admin/flagged",Verify reinstate action restores the song to the active queue,"Navigate to /admin/flagged | Select a suspended song | Click Reinstate","Song is restored to the active queue with its original vote count"
+TC-071,Admin permanently removes a flagged song,"Admin is logged in, a suspended song is shown in /admin/flagged",Verify permanent removal deletes the song from the system,"Navigate to /admin/flagged | Select a suspended song | Click Remove permanently","Song is deleted; it no longer appears in queue or flagged list"
+TC-072,Bulk resolve multiple flagged songs,"Admin is logged in, multiple suspended songs are listed in /admin/flagged",Verify bulk actions can process multiple songs at once,"Navigate to /admin/flagged | Select multiple songs | Apply bulk action","All selected songs are resolved in a single action"
+,,,,,
+ADMIN: AUDIO BROADCAST CONTROLS,,,,,
+----- INVALID -----,,,,,
+TC-073,Regular user cannot control audio broadcast,User is logged in as a regular user,Verify audio broadcast controls are not available to non-admins,Navigate to /,Audio broadcast controls (play/pause/seek/stop) are not visible or actionable
+----- VALID -----,,,,,
+TC-074,Admin plays a specific song and all users hear it,"Admin is logged in, at least one song is in the queue; one other user is connected",Verify admin-initiated playback is broadcast to all clients,"Log in as admin | Select a song | Click Play","All connected users' Now Playing bar shows the song and audio begins playing"
+TC-075,Admin pauses playback,"Admin is logged in, a song is currently playing",Verify pause action halts audio for all users,"Click Pause in broadcast controls","Audio pauses for all connected users; paused state is reflected in the UI"
+TC-076,Admin resumes playback from paused state,"Admin is logged in, playback is currently paused",Verify resume action continues audio from the paused position,Click Resume in broadcast controls,Audio resumes from the correct position for all connected users
+TC-077,Admin seeks to a specific position in the song,"Admin is logged in, a song is currently playing",Verify seek action repositions playback for all users,"Drag or input a position in the seek control","All connected users jump to the new position; progress bar updates"
+TC-078,Admin stops playback entirely,"Admin is logged in, a song is currently playing",Verify stop action ends broadcast for all users,Click Stop in broadcast controls,Audio stops for all connected users; Now Playing bar reflects stopped state
+,,,,,
+SLACK INTEGRATION (/add Command),,,,,
+----- INVALID -----,,,,,
+TC-079,/add command fails outside the music channel,"User is a Slack workspace member, music channel is configured",Verify the /add command is restricted to the configured channel,"In a different Slack channel type: /add https://www.youtube.com/watch?v=dQw4w9WgXcQ","Command is rejected; song is not added to the queue"
+TC-080,/add command respects daily song limit,"User has already submitted 5 songs today via web or Slack",Verify daily limit applies when submitting via Slack,"In the music channel type: /add [valid YouTube URL]","Response indicates daily limit has been reached; song is not added"
+TC-081,/add command rejects blacklisted songs,"A song has been blacklisted by admin",Verify blacklist enforcement applies to Slack submissions,"In the music channel type: /add [blacklisted YouTube URL]","Response indicates the song is blacklisted; song is not added"
+TC-082,/add command rejects blocked genre songs,"A genre is blocked by admin, YouTube API key is configured",Verify blocked genre enforcement applies to Slack submissions,"In the music channel type: /add [URL of a blocked-genre song]","Response indicates the genre is blocked; song is not added"
+----- VALID -----,,,,,
+TC-083,/add command adds song to queue,User is a Slack workspace member; daily limit not reached,"In the music channel type: /add [valid YouTube URL]","Song appears in the app queue and a confirmation message is posted to the Slack channel"
+TC-084,Confirmation message posted to channel on success,User is a Slack workspace member; valid /add submission,Verify Slack feedback is sent after a successful submission,"In the music channel type: /add [valid YouTube URL]","A confirmation message appears in the channel confirming the song was added"
+,,,,,
+LISTENERS (JAMMING LIST),,,,,
+----- INVALID -----,,,,,
+TC-085,More than 3 listeners shows +N overflow,"4 or more users are actively listening to the audio stream",Verify the listener badge does not exceed 3 visible avatars,"Have 4+ users start listening to the stream","3 avatars are shown stacked with a +N indicator for additional listeners"
+----- VALID -----,,,,,
+TC-086,Listener avatar appears when user starts streaming,"User is logged in, a song is currently streaming",Verify active listeners appear in the Now Playing bar,"Start listening to the audio stream","User's avatar appears in the listener badge on the Now Playing bar"
+TC-087,Listener avatar is removed when user stops streaming,"User is currently shown as an active listener",Verify avatars are removed when a user stops listening,"Stop the audio stream (e.g. close the tab or stop playback)","User's avatar is removed from the listener badge"
+,,,,,
+ADMIN: SETTINGS,,,,,
+----- INVALID -----,,,,,
+TC-088,Upload YouTube cookies file exceeding 100KB size limit,Admin is logged in,Verify oversized cookie file uploads are rejected,"Navigate to /admin/settings | Attempt to upload a cookies file larger than 100KB","Upload is rejected with an appropriate error message"
+TC-089,Invalid YouTube cookies file fails validation,Admin is logged in,Verify invalid or expired cookie files are rejected after test validation,"Navigate to /admin/settings | Upload a malformed or expired cookies file | Click Validate","Validation fails with an error indicating the cookies are invalid"
+----- VALID -----,,,,,
+TC-090,Admin changes daily song limit and it takes effect,Admin is logged in,Verify the new daily limit is applied immediately to all users,"Navigate to /admin/settings | Change daily song limit to 3 | Save | Log in as regular user and attempt to submit 4 songs","4th submission is rejected with a daily limit error"
+TC-091,Admin uploads valid YouTube cookies file,Admin is logged in,Verify a valid cookies file can be uploaded successfully,"Navigate to /admin/settings | Upload a valid YouTube cookies file (under 100KB) | Confirm","Cookies are saved and confirmed; validation passes"
+,,,,,
+DAILY RESET,,,,,
+----- INVALID -----,,,,,
+TC-092,Songs do not carry over to the next day,Songs exist in the active queue before midnight UTC+7,Verify the queue is cleared as part of the daily reset,Check the queue after midnight UTC+7,Active queue is empty; no songs from the previous day remain
+----- VALID -----,,,,,
+TC-093,Queue is empty after midnight reset,At least one song was in the queue before midnight UTC+7,Verify the queue resets at midnight UTC+7,Navigate to / after the midnight reset,Today's queue is empty
+TC-094,Previous day's songs appear in history,"Daily reset has occurred, songs were in the queue yesterday",Verify archived songs appear on the history page,"Navigate to /history | Select yesterday's date","Yesterday's songs are listed correctly"
+TC-095,User streaks are updated after daily reset,"Users participated (voted or submitted) on the previous day",Verify streaks increment for active users and reset for inactive users,Check user streak counts after the daily reset,Active users' streaks are incremented; users who did not participate have their streak reset
+,,,,,
+DEMO MODE,,,,,
+----- INVALID -----,,,,,
+TC-096,Demo actions do not affect production data,Demo mode is active,Verify actions in demo mode are isolated from the real database,"While in demo mode submit a song | Stop demo mode | Check the real queue","The submitted song does not appear in the real queue"
+----- VALID -----,,,,,
+TC-097,Start demo mode loads seed data,User is logged in; access to /devtool,Verify demo mode initialises with the correct pre-seeded data,"Navigate to /devtool | Start demo mode","5 fake users and 13 songs are loaded in the demo queue"
+TC-098,Guided tour steps through without errors,Demo mode is active,Verify each guided tour completes all steps without UI errors,"Start each guided tour (Submit a Song; Vote on Songs; Explore Leaderboard; Flag a Song; Admin Flagged Songs; Admin Blacklist Genres) | Follow all steps","Each tour completes all steps without errors or broken overlays"
+TC-099,Stop demo mode returns to normal state,Demo mode is active,Verify exiting demo mode restores the normal application state,"Navigate to /devtool | Stop demo mode","App returns to the regular state; demo data is cleared; real queue is shown"

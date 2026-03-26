@@ -1,0 +1,35 @@
+FROM oven/bun:1 AS build
+
+WORKDIR /app
+
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+COPY packages/shared/package.json packages/shared/package.json
+COPY packages/server/package.json packages/server/package.json
+# Web package.json needed for pnpm workspace resolution
+COPY packages/web/package.json packages/web/package.json
+
+RUN bun install --frozen-lockfile
+
+COPY packages/shared/ packages/shared/
+COPY packages/server/ packages/server/
+
+FROM oven/bun:1
+
+# Install ffmpeg for audio stream transcoding (yt-dlp not needed — load tests
+# use source_url override with a local test audio fixture)
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+  && rm -rf /var/lib/apt/lists/*
+
+# Generate a 10-minute test audio fixture (440Hz sine wave, WAV).
+# Used by the audio stream stress test via source_url override to bypass yt-dlp.
+# WAV format avoids codec dependency issues — FFmpeg re-encodes to Ogg Opus at stream time.
+RUN ffmpeg -f lavfi -i "sine=frequency=440:duration=600" \
+    -c:a pcm_s16le -ar 48000 -ac 2 /tmp/k6-test-audio.wav -y 2>/dev/null
+
+WORKDIR /app
+
+COPY --from=build /app /app
+
+EXPOSE 3001
+
+CMD ["bun", "run", "--env-file=/app/.env", "packages/server/src/index.ts"]

@@ -1,0 +1,242 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "ZSrrF",
+      "x": -334.42307692307696,
+      "y": -150,
+      "name": "Screen - Login",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "$page-bg",
+      "children": [
+        {
+          "type": "frame",
+          "id": "QS1XA",
+          "name": "leftPanel",
+          "width": 720,
+          "height": "fill_container",
+          "fill": {
+            "type": "image",
+            "enabled": true,
+            "url": "./images/generated-1772092770058.png",
+            "mode": "fill"
+          },
+          "layout": "vertical",
+          "padding": 48,
+          "justifyContent": "end",
+          "children": [
+            {
+              "type": "frame",
+              "id": "qFP5q",
+              "name": "overlay",
+              "width": "fill_container",
+              "height": "fill_container",
+              "fill": {
+                "type": "gradient",
+                "gradientType": "linear",
+                "enabled": true,
+                "rotation": 0,
+                "size": {
+                  "height": 1
+                },
+                "colors": [
+                  {
+                    "color": "#12121200",
+                    "position": 0
+                  },
+                  {
+                    "color": "#121212DD",
+                    "position": 0.7
+                  },
+                  {
+                    "color": "#121212FF",
+                    "position": 1
+                  }
+                ]
+              },
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "9aMiA",
+                  "name": "brandGroup",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 16,
+                  "justifyContent": "end",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PfZRo",
+                      "name": "logoRow",
+                      "gap": 10,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon_font",
+                          "id": "nAtfy",
+                          "name": "logoIcon",
+                          "width": 32,
+                          "height": 32,
+                          "iconFontName": "radio",
+                          "iconFontFamily": "lucide",
+                          "fill": "$green-accent"
+                        },
+                        {
+                          "type": "text",
+                          "id": "8yaB9",
+                          "name": "logoText",
+                          "fill": "$text-primary",
+                          "content": "SilentiumFM",
+                          "fontFamily": "Plus Jakarta Sans",
+                          "fontSize": 28,
+                          "fontWeight": "700"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "tMeSg",
+                      "name": "tagline",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Your office jukebox.\nVote. Queue. Vibe together.",
+                      "lineHeight": 1.5,
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 20,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "HDrnV",
+          "name": "rightPanel",
+          "width": "fill_container",
+          "height": "fill_container",
+          "fill": "$surface",
+          "layout": "vertical",
+          "padding": [
+            48,
+            80
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "cVOwr",
+              "name": "formContainer",
+              "width": 360,
+              "layout": "vertical",
+              "gap": 32,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "eZSli",
+                  "name": "welcomeGroup",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sII3k",
+                      "name": "welcomeTitle",
+                      "fill": "$text-primary",
+                      "content": "Welcome back",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 32,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "1s42j",
+                      "name": "welcomeSub",
+                      "fill": "$text-secondary",
+                      "content": "Sign in to continue to SilentiumFM",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "B7p5B",
+                  "name": "slackButton",
+                  "width": "fill_container",
+                  "height": 52,
+                  "fill": "$green-accent",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "V5thX",
+                      "name": "slackIcon",
+                      "width": 22,
+                      "height": 22,
+                      "iconFontName": "slack",
+                      "iconFontFamily": "lucide",
+                      "fill": "#121212"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Ai2Eb",
+                      "name": "slackText",
+                      "fill": "#121212",
+                      "content": "Sign in with Slack",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 16,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "page-bg": {
+      "type": "color",
+      "value": "#121212"
+    },
+    "green-accent": {
+      "type": "color",
+      "value": "#1DB954"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#B3B3B3"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#1E1E1E"
+    },
+    "text-muted": {
+      "type": "color",
+      "value": "#6A6A6A"
+    }
+  }
+}

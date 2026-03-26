@@ -1,0 +1,36 @@
+services:
+  silentiumfm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_SERVER_URL: "${VITE_SERVER_URL:-}"
+        VITE_SLACK_CLIENT_ID: "${VITE_SLACK_CLIENT_ID:-}"
+        VITE_SLACK_REDIRECT_URI: "${VITE_SLACK_REDIRECT_URI:-}"
+        VITE_SLACK_TEAM_ID: "${VITE_SLACK_TEAM_ID:-}"
+    env_file:
+      - .env
+    environment:
+      WEB_APP_URL: "${WEB_APP_URL:-}"
+      SLACK_REDIRECT_URI: "${SLACK_REDIRECT_URI:-}"
+    volumes:
+      - ./data:/app/data
+      - ./docker/nginx-dokploy.conf:/etc/nginx/nginx.conf:ro
+      - ./docker/entrypoint-dokploy.sh:/entrypoint.sh:ro
+    expose:
+      - "3000"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1536M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    restart: unless-stopped

@@ -1,0 +1,156 @@
+version: "3"
+
+vars:
+  DOCKER_BIN: ./scripts/docker-cli.sh
+
+tasks:
+  dev:
+    desc: Run both web and API dev servers
+    deps:
+      - task: server
+      - task: web
+
+  web:
+    desc: Start web dev server (port 3000)
+    dir: packages/web
+    cmds:
+      - pnpm dev
+    internal: true
+
+  server:
+    desc: Start API server (port 3001)
+    dir: packages/server
+    cmds:
+      - pnpm dev
+    internal: true
+
+  dev:web:
+    desc: Start web dev server only
+    cmds:
+      - pnpm --filter @music-player/web dev
+
+  dev:server:
+    desc: Start API server only
+    cmds:
+      - pnpm --filter @music-player/server dev
+
+  seed:
+    desc: Seed database with test data
+    dir: packages/server
+    cmds:
+      - bun --env-file=../../.env src/scripts/seed.ts
+
+  seed:reset:
+    desc: Wipe seeded data and re-seed
+    dir: packages/server
+    cmds:
+      - bun --env-file=../../.env src/scripts/seed.ts --reset
+
+  install:
+    desc: Install all workspace dependencies
+    cmds:
+      - pnpm install
+
+  build:
+    desc: Build all packages
+    cmds:
+      - pnpm -r build
+
+  typecheck:
+    desc: Type-check all packages
+    cmds:
+      - pnpm -r typecheck
+
+  lint:
+    desc: Lint all packages
+    cmds:
+      - pnpm -r lint
+
+  lint:fix:
+    desc: Auto-fix lint issues
+    cmds:
+      - pnpm lint:fix
+
+  docker:local:
+    desc: Build and run Docker stack on localhost (detached)
+    preconditions:
+      - sh: test -f .local.env
+        msg: .local.env is required
+    cmds:
+      - '{{.DOCKER_BIN}} compose --env-file .local.env up --build -d'
+      - '{{.DOCKER_BIN}} compose --env-file .local.env ps'
+
+  docker:lan:
+    desc: "Build and run Docker stack for LAN IP (detached; use: task docker:lan -- 10.10.0.162)"
+    preconditions:
+      - sh: test -f .lan.env
+        msg: .lan.env is required
+      - sh: test -n "{{.CLI_ARGS}}"
+        msg: "LAN IP required. Example: task docker:lan -- 10.10.0.162"
+    cmds:
+      - 'BIND_IP="0.0.0.0" CERT_IP="{{.CLI_ARGS}}" WEB_APP_URL="https://{{.CLI_ARGS}}:3000" SLACK_REDIRECT_URI="https://{{.CLI_ARGS}}:3000/auth/callback" VITE_SLACK_REDIRECT_URI="https://{{.CLI_ARGS}}:3000/auth/callback" {{.DOCKER_BIN}} compose -f docker-compose.lan.yml --env-file .lan.env up --build -d'
+      - 'BIND_IP="0.0.0.0" CERT_IP="{{.CLI_ARGS}}" {{.DOCKER_BIN}} compose -f docker-compose.lan.yml --env-file .lan.env ps'
+
+  docker:local:logs:
+    desc: Tail local Docker logs
+    cmds:
+      - '{{.DOCKER_BIN}} compose --env-file .local.env logs -f --tail=200'
+
+  docker:lan:logs:
+    desc: Tail LAN Docker logs
+    cmds:
+      - '{{.DOCKER_BIN}} compose -f docker-compose.lan.yml --env-file .lan.env logs -f --tail=200'
+
+  docker:local:down:
+    desc: Stop local Docker stack
+    cmds:
+      - '{{.DOCKER_BIN}} compose --env-file .local.env down'
+
+  docker:lan:down:
+    desc: Stop LAN Docker stack
+    cmds:
+      - '{{.DOCKER_BIN}} compose -f docker-compose.lan.yml --env-file .lan.env down'
+
+  local:
+    desc: Alias for docker:local
+    cmds:
+      - task docker:local
+
+  lan:
+    desc: "Alias for docker:lan (use: task lan -- 10.10.0.162)"
+    cmds:
+      - task docker:lan -- {{.CLI_ARGS}}
+
+  run:local:
+    desc: "Alias for docker:local"
+    cmds:
+      - task docker:local
+
+  run:lan:
+    desc: "Alias for docker:lan (use: task run:lan -- 10.10.0.162)"
+    cmds:
+      - task docker:lan -- {{.CLI_ARGS}}
+
+  run:
+    desc: "Run docker profile (use: task run -- lan|local)"
+    cmds:
+      - |
+        set -- {{.CLI_ARGS}}
+        MODE="${1:-}"
+        LAN_IP="${2:-}"
+        case "$MODE" in
+          lan) task docker:lan -- "$LAN_IP" ;;
+          local) task docker:local ;;
+          "")
+            exit 0
+            ;;
+          *)
+            echo "Usage: task run -- local | lan <ip>"
+            exit 1
+            ;;
+        esac
+
+  nexus:
+    desc: Export repo as timestamped ZIP for GitNexus (gitnexus.vercel.app)
+    cmds:
+      - bash ./scripts/nexus-export.sh

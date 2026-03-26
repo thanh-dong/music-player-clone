@@ -1,0 +1,1818 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "CnaoU",
+      "x": 911,
+      "y": 0,
+      "name": "Screen 1 - Dashboard",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "$page-bg",
+      "children": [
+        {
+          "type": "frame",
+          "id": "HzmwJ",
+          "name": "sb1",
+          "width": 240,
+          "height": "fill_container",
+          "fill": "$surface",
+          "layout": "vertical",
+          "padding": [
+            24,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "gkwak",
+              "name": "logoArea",
+              "gap": 10,
+              "padding": [
+                0,
+                0,
+                24,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "mcy3G",
+                  "fill": "$accent-primary",
+                  "width": 8,
+                  "height": 8
+                },
+                {
+                  "type": "text",
+                  "id": "GQOgf",
+                  "name": "logoText",
+                  "fill": "$text-primary",
+                  "content": "silentium.fm",
+                  "fontFamily": "DM Serif Display",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "letterSpacing": -0.5
+                },
+                {
+                  "type": "ellipse",
+                  "id": "oX7jo",
+                  "name": "logoDot1",
+                  "fill": "$accent-primary",
+                  "width": 6,
+                  "height": 6
+                },
+                {
+                  "type": "ellipse",
+                  "id": "fhEw7",
+                  "name": "logoDot2",
+                  "fill": "$accent-secondary",
+                  "width": 4,
+                  "height": 4
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "zJ6UC",
+              "name": "navGroup",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "H3FVk",
+                  "name": "nav1",
+                  "width": "fill_container",
+                  "fill": "$accent-soft",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "PKKiT",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "layout-dashboard",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-primary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "76A4Z",
+                      "name": "navLabel",
+                      "fill": "$text-primary",
+                      "content": "Dashboard",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "0gHMX",
+                  "name": "nav2",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "Qy9BQ",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "list-music",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "dWbHB",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Playlist",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "i7IOI",
+                  "name": "nav3",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "BsZLT",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "circle-plus",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "3qDq0",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Add Song",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FczjE",
+                  "name": "nav4",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "jLf7h",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "thumbs-up",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "WgWNX",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Voting",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ioaLX",
+                  "name": "nav5",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "ILZ2W",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "trophy",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "RcnTs",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Leaderboard",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PypTr",
+                  "name": "nav6",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "2E26o",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "ban",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jAKUi",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Blacklist",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "3Wvdg",
+                  "name": "nav7",
+                  "width": "fill_container",
+                  "fill": "#00000000",
+                  "cornerRadius": 12,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "intzk",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "puzzle",
+                      "iconFontFamily": "lucide",
+                      "fill": "$accent-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "pG1hf",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Extension",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "o1r5I",
+          "name": "mainArea",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 28,
+          "padding": [
+            32,
+            40
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "k7oqa",
+              "name": "header",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cAtfg",
+                  "name": "headerLeft",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nDwej",
+                      "name": "headerTitle",
+                      "fill": "$accent-primary",
+                      "content": "Good afternoon!",
+                      "fontFamily": "DM Serif Display",
+                      "fontSize": 32,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "jZU0X",
+                      "name": "headerSub",
+                      "fill": "$text-secondary",
+                      "content": "Here's what's playing at the office today",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "d9P82",
+                  "name": "headerRight",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "t5MPH",
+                      "name": "resetLabel",
+                      "fill": "$text-muted",
+                      "content": "Playlist resets in",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "tPxfJ",
+                      "name": "resetTimer",
+                      "fill": "$accent-soft",
+                      "cornerRadius": 8,
+                      "padding": [
+                        4,
+                        10
+                      ],
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "bdxLH",
+                          "name": "resetText",
+                          "fill": "$accent-primary",
+                          "content": "06:42:18",
+                          "fontFamily": "JetBrains Mono",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "1VSrq",
+              "name": "statsRow",
+              "width": "fill_container",
+              "gap": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "AhCBO",
+                  "name": "stat1",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "Wh2ER",
+                      "name": "statValue",
+                      "fill": "$accent-primary",
+                      "content": "12",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 32,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "khqf0",
+                      "name": "statLabel",
+                      "fill": "$text-secondary",
+                      "content": "Songs Today",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vZJq4",
+                  "name": "stat2",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "LjjMd",
+                      "name": "statValue",
+                      "fill": "$accent-primary",
+                      "content": "87",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 32,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vQwqA",
+                      "name": "statLabel",
+                      "fill": "$text-secondary",
+                      "content": "Total Votes",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "LEvkg",
+                  "name": "stat3",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "3UPLa",
+                      "name": "statValue",
+                      "fill": "$accent-primary",
+                      "content": "3/5",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 32,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "w6XvQ",
+                      "name": "statLabel",
+                      "fill": "$text-secondary",
+                      "content": "Daily Quota",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "tPzO4",
+                  "name": "stat4",
+                  "width": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 20,
+                  "layout": "vertical",
+                  "gap": 4,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "y1AWu",
+                      "name": "statValue",
+                      "fill": "$accent-secondary",
+                      "content": "28",
+                      "fontFamily": "JetBrains Mono",
+                      "fontSize": 32,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Hq3ON",
+                      "name": "statLabel",
+                      "fill": "$text-secondary",
+                      "content": "Active Users",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HttJY",
+              "name": "contentRow",
+              "width": "fill_container",
+              "height": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Rw2zq",
+                  "name": "nowPlaying",
+                  "width": 380,
+                  "height": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 24,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "PsrQ9",
+                      "name": "npLabel",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "AvXiG",
+                          "name": "npDot",
+                          "fill": "$accent-primary",
+                          "width": 8,
+                          "height": 8
+                        },
+                        {
+                          "type": "text",
+                          "id": "iWUVq",
+                          "name": "npText",
+                          "fill": "$accent-primary",
+                          "content": "NOW PLAYING",
+                          "fontFamily": "Inter",
+                          "fontSize": 11,
+                          "fontWeight": "700",
+                          "letterSpacing": 2
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "LU8lM",
+                      "name": "npArt",
+                      "metadata": {
+                        "type": "unsplash",
+                        "username": "tompodmore86",
+                        "link": "https://unsplash.com/@tompodmore86",
+                        "author": "Tom Podmore"
+                      },
+                      "width": "fill_container",
+                      "height": 240,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "https://images.unsplash.com/photo-1718308576410-14faf332fb3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzIwMTE1NjN8&ixlib=rb-4.1.0&q=80&w=1080",
+                        "mode": "fill"
+                      },
+                      "cornerRadius": 16
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pfXw9",
+                      "name": "npInfo",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "VppGd",
+                          "name": "npTitle",
+                          "fill": "$text-primary",
+                          "content": "Blinding Lights",
+                          "fontFamily": "DM Sans",
+                          "fontSize": 24,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "BAVE8",
+                          "name": "npArtist",
+                          "fill": "$text-secondary",
+                          "content": "The Weeknd",
+                          "fontFamily": "Inter",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Jw9wu",
+                      "name": "npControls",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "9Fw1a",
+                          "name": "npAddedBy",
+                          "fill": "$text-muted",
+                          "content": "Added by @mike",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "7mCB8",
+                          "name": "npVotes",
+                          "fill": "$accent-soft",
+                          "cornerRadius": 24,
+                          "gap": 6,
+                          "padding": [
+                            6,
+                            12
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon_font",
+                              "id": "Q1WMn",
+                              "name": "voteIcon",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "chevron-up",
+                              "iconFontFamily": "lucide",
+                              "fill": "$accent-primary"
+                            },
+                            {
+                              "type": "text",
+                              "id": "BJrnn",
+                              "name": "voteCount",
+                              "fill": "$text-primary",
+                              "content": "36",
+                              "fontFamily": "JetBrains Mono",
+                              "fontSize": 13,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "s2ZWx",
+                  "name": "upNext",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 24,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "7zLKg",
+                      "name": "upNextHeader",
+                      "width": "fill_container",
+                      "justifyContent": "space_between",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "g14J8",
+                          "name": "upNextTitle",
+                          "fill": "$accent-primary",
+                          "content": "Up Next",
+                          "fontFamily": "DM Serif Display",
+                          "fontSize": 22,
+                          "fontWeight": "700"
+                        },
+                        {
+                          "type": "text",
+                          "id": "QBIhC",
+                          "name": "upNextCount",
+                          "fill": "$text-muted",
+                          "content": "8 songs in queue",
+                          "fontFamily": "Inter",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Ygi3h",
+                      "name": "songList",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Jfae6",
+                          "name": "s1",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 16,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "lZ89g",
+                              "name": "songThumb",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "https://images.unsplash.com/photo-1553498338-6c071e77930a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzIwMTE1ODd8&ixlib=rb-4.1.0&q=80&w=1080",
+                                "mode": "fill"
+                              },
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ba8Lk",
+                              "name": "songInfo",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "9FfIm",
+                                  "name": "songTitle",
+                                  "fill": "$text-primary",
+                                  "content": "Levitating",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "b59FK",
+                                  "name": "songArtist",
+                                  "fill": "$text-secondary",
+                                  "content": "Dua Lipa",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QxQYu",
+                              "name": "songMeta",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lj5H2",
+                                  "name": "songAddedBy",
+                                  "fill": "$text-muted",
+                                  "content": "by @sarah",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "67Ryx",
+                                  "name": "songVote",
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 24,
+                                  "gap": 6,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon_font",
+                                      "id": "hYSPM",
+                                      "name": "voteIcon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "iconFontName": "chevron-up",
+                                      "iconFontFamily": "lucide",
+                                      "fill": "$accent-primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "qhxjE",
+                                      "name": "voteCount",
+                                      "fill": "$text-primary",
+                                      "content": "31",
+                                      "fontFamily": "JetBrains Mono",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 2,
+                              "id": "KBUAE",
+                              "name": "leftAccent",
+                              "fill": "$accent-primary",
+                              "width": 3,
+                              "height": "fill_container"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BAP6r",
+                          "name": "s2",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 16,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "NQmtV",
+                              "name": "songThumb",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "https://images.unsplash.com/photo-1653409945515-38a67bcd3227?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzIwMTE1ODh8&ixlib=rb-4.1.0&q=80&w=1080",
+                                "mode": "fill"
+                              },
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dK6t2",
+                              "name": "songInfo",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "1yEbb",
+                                  "name": "songTitle",
+                                  "fill": "$text-primary",
+                                  "content": "Anti-Hero",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "pUM2a",
+                                  "name": "songArtist",
+                                  "fill": "$text-secondary",
+                                  "content": "Taylor Swift",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qZayT",
+                              "name": "songMeta",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "VOAB4",
+                                  "name": "songAddedBy",
+                                  "fill": "$text-muted",
+                                  "content": "by @alex",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "kGd2z",
+                                  "name": "songVote",
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 24,
+                                  "gap": 6,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon_font",
+                                      "id": "QdSPV",
+                                      "name": "voteIcon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "iconFontName": "chevron-up",
+                                      "iconFontFamily": "lucide",
+                                      "fill": "$accent-primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Idx3w",
+                                      "name": "voteCount",
+                                      "fill": "$text-primary",
+                                      "content": "28",
+                                      "fontFamily": "JetBrains Mono",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 2,
+                              "id": "oTP1q",
+                              "name": "leftAccent",
+                              "fill": "$accent-primary",
+                              "width": 3,
+                              "height": "fill_container"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "2G9ev",
+                          "name": "s3",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 16,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "qGkSr",
+                              "name": "songThumb",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "https://images.unsplash.com/photo-1706281964789-ffe34f22a2db?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzIwMTE1ODh8&ixlib=rb-4.1.0&q=80&w=1080",
+                                "mode": "fill"
+                              },
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xoOGI",
+                              "name": "songInfo",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "92fU1",
+                                  "name": "songTitle",
+                                  "fill": "$text-primary",
+                                  "content": "Flowers",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "q3jmT",
+                                  "name": "songArtist",
+                                  "fill": "$text-secondary",
+                                  "content": "Miley Cyrus",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "q0zW4",
+                              "name": "songMeta",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "PvMnz",
+                                  "name": "songAddedBy",
+                                  "fill": "$text-muted",
+                                  "content": "by @lisa",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "YN7AE",
+                                  "name": "songVote",
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 24,
+                                  "gap": 6,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon_font",
+                                      "id": "ZxUjX",
+                                      "name": "voteIcon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "iconFontName": "chevron-up",
+                                      "iconFontFamily": "lucide",
+                                      "fill": "$accent-primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "5Cuyl",
+                                      "name": "voteCount",
+                                      "fill": "$text-primary",
+                                      "content": "22",
+                                      "fontFamily": "JetBrains Mono",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 2,
+                              "id": "PMo3f",
+                              "name": "leftAccent",
+                              "fill": "$accent-primary",
+                              "width": 3,
+                              "height": "fill_container"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JsfXZ",
+                          "name": "s4",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 16,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Slvi6",
+                              "name": "songThumb",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "https://images.unsplash.com/photo-1568897260898-d5d8531f4a76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzIwMTE1ODh8&ixlib=rb-4.1.0&q=80&w=1080",
+                                "mode": "fill"
+                              },
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "v6FDP",
+                              "name": "songInfo",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "eEGtO",
+                                  "name": "songTitle",
+                                  "fill": "$text-primary",
+                                  "content": "Cruel Summer",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "7Tl4Z",
+                                  "name": "songArtist",
+                                  "fill": "$text-secondary",
+                                  "content": "Taylor Swift",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "4epU0",
+                              "name": "songMeta",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "olp0e",
+                                  "name": "songAddedBy",
+                                  "fill": "$text-muted",
+                                  "content": "by @tom",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "MGH3r",
+                                  "name": "songVote",
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 24,
+                                  "gap": 6,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon_font",
+                                      "id": "pATFY",
+                                      "name": "voteIcon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "iconFontName": "chevron-up",
+                                      "iconFontFamily": "lucide",
+                                      "fill": "$accent-primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "gqvI9",
+                                      "name": "voteCount",
+                                      "fill": "$text-primary",
+                                      "content": "19",
+                                      "fontFamily": "JetBrains Mono",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 2,
+                              "id": "ROEG6",
+                              "name": "leftAccent",
+                              "fill": "$accent-primary",
+                              "width": 3,
+                              "height": "fill_container"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "p3kkk",
+                          "name": "s5",
+                          "width": "fill_container",
+                          "fill": "$surface",
+                          "cornerRadius": 16,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "8YZg5",
+                              "name": "songThumb",
+                              "width": 48,
+                              "height": 48,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "https://images.unsplash.com/photo-1594328082907-cd93c1c518d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4NDM0ODN8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzIwMTE1ODl8&ixlib=rb-4.1.0&q=80&w=1080",
+                                "mode": "fill"
+                              },
+                              "cornerRadius": 8
+                            },
+                            {
+                              "type": "frame",
+                              "id": "BZTJE",
+                              "name": "songInfo",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "dGab8",
+                                  "name": "songTitle",
+                                  "fill": "$text-primary",
+                                  "content": "As It Was",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "URWNI",
+                                  "name": "songArtist",
+                                  "fill": "$text-secondary",
+                                  "content": "Harry Styles",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "6m2CE",
+                              "name": "songMeta",
+                              "gap": 12,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GYYwr",
+                                  "name": "songAddedBy",
+                                  "fill": "$text-muted",
+                                  "content": "by @emma",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "dCRW6",
+                                  "name": "songVote",
+                                  "fill": "$accent-soft",
+                                  "cornerRadius": 24,
+                                  "gap": 6,
+                                  "padding": [
+                                    6,
+                                    12
+                                  ],
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "icon_font",
+                                      "id": "8JnnU",
+                                      "name": "voteIcon",
+                                      "width": 16,
+                                      "height": 16,
+                                      "iconFontName": "chevron-up",
+                                      "iconFontFamily": "lucide",
+                                      "fill": "$accent-primary"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "J41uK",
+                                      "name": "voteCount",
+                                      "fill": "$text-primary",
+                                      "content": "15",
+                                      "fontFamily": "JetBrains Mono",
+                                      "fontSize": 13,
+                                      "fontWeight": "600"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "rectangle",
+                              "cornerRadius": 2,
+                              "id": "us9Qz",
+                              "name": "leftAccent",
+                              "fill": "$accent-primary",
+                              "width": 3,
+                              "height": "fill_container"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "page-bg": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#121212"
+        },
+        {
+          "value": "#f0efea"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#fcf9f2"
+        },
+        {
+          "value": "#fcf9f2"
+        },
+        {
+          "value": "#f7f5f0"
+        }
+      ]
+    },
+    "surface": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#1E1E1E"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#f0efea"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#f7f5f0"
+        },
+        {
+          "value": "#fcf9f2"
+        }
+      ]
+    },
+    "green-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#1DB954"
+        },
+        {
+          "value": "#df4426"
+        },
+        {
+          "value": "#df4426"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        }
+      ]
+    },
+    "text-primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF"
+        },
+        {
+          "value": "#1a1a1a"
+        },
+        {
+          "value": "#1a1a1a"
+        },
+        {
+          "value": "#1d1d1f"
+        },
+        {
+          "value": "#1d1d1f"
+        },
+        {
+          "value": "#1d1d1f"
+        }
+      ]
+    },
+    "surface-elevated": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#282828"
+        },
+        {
+          "value": "#edf3e6"
+        },
+        {
+          "value": "#f7f6f2"
+        },
+        {
+          "value": "#f7f5f0"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#ffffff"
+        }
+      ]
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#B3B3B3"
+        },
+        {
+          "value": "#6b6b6b"
+        },
+        {
+          "value": "#5a5a5a"
+        },
+        {
+          "value": "#6b6b6b"
+        },
+        {
+          "value": "#6b6b6b"
+        },
+        {
+          "value": "#6b6b6b"
+        }
+      ]
+    },
+    "text-muted": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#6A6A6A"
+        },
+        {
+          "value": "#9a9a9a"
+        },
+        {
+          "value": "#8a8a8a"
+        },
+        {
+          "value": "#9e908a"
+        },
+        {
+          "value": "#9e908a"
+        },
+        {
+          "value": "#9e908a"
+        }
+      ]
+    },
+    "orange-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FF6B35"
+        },
+        {
+          "value": "#e3927d"
+        },
+        {
+          "value": "#df4426"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        }
+      ]
+    },
+    "yellow-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#F5A623"
+        },
+        {
+          "value": "#f5a623"
+        },
+        {
+          "value": "#df4426"
+        },
+        {
+          "value": "#c7a79d"
+        },
+        {
+          "value": "#c7a79d"
+        },
+        {
+          "value": "#c7a79d"
+        }
+      ]
+    },
+    "accent-primary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#df4426"
+        },
+        {
+          "value": "#df4426"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        }
+      ]
+    },
+    "accent-primary-hover": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        }
+      ]
+    },
+    "accent-secondary": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#e3927d"
+        },
+        {
+          "value": "#e3927d"
+        },
+        {
+          "value": "#d48572"
+        },
+        {
+          "value": "#d48572"
+        },
+        {
+          "value": "#d48572"
+        }
+      ]
+    },
+    "accent-soft": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#f5e5e1"
+        },
+        {
+          "value": "#f5e5e1"
+        },
+        {
+          "value": "#f5e5e1"
+        },
+        {
+          "value": "#f5e5e1"
+        },
+        {
+          "value": "#f5e5e1"
+        }
+      ]
+    },
+    "border": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#e5e5e5"
+        },
+        {
+          "value": "#e8e6e1"
+        },
+        {
+          "value": "#e8e4dc"
+        },
+        {
+          "value": "#e8e4dc"
+        },
+        {
+          "value": "#e8e4dc"
+        }
+      ]
+    },
+    "green-hover": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        },
+        {
+          "value": "#c73a1f"
+        }
+      ]
+    },
+    "overlay": {
+      "type": "color",
+      "value": [
+        {
+          "value": "rgba(0, 0, 0, 0.4)"
+        },
+        {
+          "value": "rgba(0, 0, 0, 0.4)"
+        },
+        {
+          "value": "rgba(29,29,31,0.4)"
+        },
+        {
+          "value": "rgba(29,29,31,0.4)"
+        },
+        {
+          "value": "rgba(29,29,31,0.4)"
+        }
+      ]
+    },
+    "red-accent": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#dc2626"
+        },
+        {
+          "value": "#dc2626"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        },
+        {
+          "value": "#da4b2c"
+        }
+      ]
+    },
+    "surface-hover": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#f5f5f0"
+        },
+        {
+          "value": "#e8e6e1"
+        },
+        {
+          "value": "#f0ede6"
+        },
+        {
+          "value": "#f0ede6"
+        },
+        {
+          "value": "#f5f0e8"
+        }
+      ]
+    },
+    "text-inverse": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#ffffff"
+        },
+        {
+          "value": "#ffffff"
+        }
+      ]
+    }
+  }
+}

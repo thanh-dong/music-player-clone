@@ -1,0 +1,853 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@import "./guided-demo.css";
+
+@theme {
+  /* Background colors - Okulara Warm Minimalism */
+  --color-page-bg: #f7f5f0;
+  --color-surface: #fcf9f2;
+  --color-surface-elevated: #ffffff;
+  --color-surface-hover: #f5f0e8;
+  --color-border: #e8e4dc;
+
+  /* Accent colors - Terracotta palette */
+  --color-accent-primary: #da4b2c;
+  --color-accent-primary-hover: #c73a1f;
+  --color-accent-secondary: #d48572;
+  --color-accent-soft: #f5e5e1;
+
+  /* Legacy accent mappings for compatibility */
+  --color-green-accent: #da4b2c;
+  --color-green-hover: #c73a1f;
+  --color-orange-accent: #d48572;
+  --color-red-accent: #da4b2c;
+  --color-yellow-accent: #c7a79d;
+  --color-blue-accent: #4a9eff;
+  --color-amber-accent: #c7a79d;
+  --color-rose-accent: #d48572;
+  --color-sky-accent: #38bdf8;
+
+  /* Text colors */
+  --color-text-primary: #1d1d1f;
+  --color-text-secondary: #6b6b6b;
+  --color-text-muted: #9e908a;
+  --color-text-inverse: #ffffff;
+
+  /* Utility colors */
+  --color-overlay: rgba(29, 29, 31, 0.4);
+  --color-toggle-inactive: #9e908a;
+
+  /* Typography - DM Sans + DM Serif Display */
+  --font-jakarta: "DM Sans", sans-serif;
+  --font-serif: "DM Serif Display", serif;
+
+  /* Typography scale */
+  --text-2xs: 0.5625rem;
+  --text-xs-tight: 0.625rem;
+  --text-xs-plus: 0.6875rem;
+  --text-sm-tight: 0.75rem;
+  --text-sm-plus: 0.8125rem;
+  --text-xl-plus: 1.75rem;
+  --text-2xl-plus: 2rem;
+
+  /* Spacing tokens */
+  --spacing-bar-height: 72px;
+  --spacing-song-info-width: 300px;
+
+  /* Shadows */
+  --shadow-2xs: 0 1px 2px 0 rgba(29, 29, 31, 0.03);
+  --shadow-xs: 0 2px 4px 0 rgba(29, 29, 31, 0.04);
+  --shadow-sm: 0 2px 8px rgba(29, 29, 31, 0.05);
+  --shadow-md: 0 4px 20px rgba(218, 75, 44, 0.06);
+
+  /* Gradient for overlays */
+  --gradient-page-bg-overlay: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--color-page-bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--color-page-bg) 67%, transparent) 65%,
+    color-mix(in srgb, var(--color-page-bg) 93%, transparent) 100%
+  );
+}
+
+/* ── Dark theme overrides ─────────────────────────────────────────── */
+
+[data-theme="dark"] {
+  --color-page-bg: #1c1917;
+  --color-surface: #292524;
+  --color-surface-elevated: #352f2b;
+  --color-surface-hover: #44403c;
+  --color-border: #44403c;
+
+  --color-accent-primary: #da4b2c;
+  --color-accent-primary-hover: #c73a1f;
+  --color-accent-secondary: #b8654e;
+  --color-accent-soft: #3c2418;
+
+  --color-green-accent: #da4b2c;
+  --color-green-hover: #c73a1f;
+  --color-orange-accent: #b8654e;
+  --color-red-accent: #da4b2c;
+  --color-yellow-accent: #8a6a5e;
+  --color-rose-accent: #b8654e;
+
+  --color-text-primary: #f5f5f4;
+  --color-text-secondary: #a8a29e;
+  --color-text-muted: #78716c;
+  --color-text-inverse: #1c1917;
+
+  --color-overlay: rgba(0, 0, 0, 0.5);
+  --color-toggle-inactive: #78716c;
+
+  --shadow-2xs: 0 1px 2px 0 rgba(0, 0, 0, 0.12);
+  --shadow-xs: 0 2px 4px 0 rgba(0, 0, 0, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(218, 75, 44, 0.1);
+}
+
+@layer utilities {
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary focus-visible:ring-offset-2 focus-visible:ring-offset-page-bg;
+  }
+
+  .song-item-accent {
+    @apply relative;
+  }
+
+  .song-item-accent::after {
+    content: '';
+    @apply absolute right-0 top-0 bottom-0 w-[3px] bg-accent-primary rounded-full;
+  }
+}
+
+/* ─── Scrollbar styling (desktop only) ─────────────────────────────────── */
+
+@media (pointer: fine) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+}
+
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-muted);
+  }
+
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+
+/* Class selector beats * universal — safe to use on any element */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Mini equalizer bars for mobile now-playing ──────────────────────── */
+
+@keyframes mini-bar1 {
+  0%, 100% { height: 30%; }
+  50% { height: 100%; }
+}
+
+@keyframes mini-bar2 {
+  0%, 100% { height: 60%; }
+  50% { height: 30%; }
+}
+
+@keyframes mini-bar3 {
+  0%, 100% { height: 50%; }
+  50% { height: 80%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Markdown code styling ───────────────────────────────────────────── */
+
+.markdown-code-inline {
+  background-color: var(--color-surface-hover);
+  color: var(--color-green-accent);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.markdown-code-block {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin: 0.5rem 0;
+}
+
+.markdown-code-block code {
+  background: none;
+  padding: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* ─── Doodle animations ────────────────────────────────────────────────── */
+
+/* Gentle bounce for doodles */
+@keyframes bounce-gentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bounce-gentle {
+  animation: bounce-gentle 2s ease-in-out infinite;
+}
+
+/* Floating animation for background elements */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+  66% {
+    transform: translateY(-5px) rotate(-1deg);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Pulse scale for emphasis */
+@keyframes pulse-scale {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.animate-pulse-scale {
+  animation: pulse-scale 2s ease-in-out infinite;
+}
+
+/* Breathing animation for coffee bean doodle */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.02) translateY(-3px);
+  }
+}
+
+.animate-breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+/* Steam rising animations */
+@keyframes steam-rise-1 {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.8);
+  }
+  20% {
+    opacity: 0.5;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+@keyframes steam-rise-2 {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.9);
+  }
+  15% {
+    opacity: 0.4;
+  }
+  75% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-18px) scale(1.05);
+  }
+}
+
+@keyframes steam-rise-3 {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.85);
+  }
+  25% {
+    opacity: 0.3;
+  }
+  85% {
+    opacity: 0.15;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-22px) scale(1.15);
+  }
+}
+
+.animate-steam-1 {
+  animation: steam-rise-1 3s ease-out infinite;
+}
+
+.animate-steam-2 {
+  animation: steam-rise-2 3s ease-out infinite;
+  animation-delay: 0.8s;
+}
+
+.animate-steam-3 {
+  animation: steam-rise-3 3s ease-out infinite;
+  animation-delay: 1.6s;
+}
+
+/* Slow spin for vinyl */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 8s linear infinite;
+}
+
+/* Sway animation for sleepy headphones */
+@keyframes sway {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-sway {
+  animation: sway 4s ease-in-out infinite;
+}
+
+/* Zzz animation for sleeping */
+@keyframes zzz-1 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(10px, -15px) scale(1.1);
+  }
+}
+
+@keyframes zzz-2 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -12px) scale(1.05);
+  }
+}
+
+@keyframes zzz-3 {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.8);
+  }
+  30% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, -18px) scale(1.15);
+  }
+}
+
+.animate-zzz-1 {
+  animation: zzz-1 3s ease-out infinite;
+}
+
+.animate-zzz-2 {
+  animation: zzz-2 3s ease-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-zzz-3 {
+  animation: zzz-3 3s ease-out infinite;
+  animation-delay: 2s;
+}
+
+/* Excited bounce */
+@keyframes bounce-excited {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-8px) scale(1.05);
+  }
+  50% {
+    transform: translateY(0) scale(0.98);
+  }
+  75% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+.animate-bounce-excited {
+  animation: bounce-excited 1.5s ease-in-out infinite;
+}
+
+/* Sound wave animations */
+@keyframes sound-wave {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scaleX(0.8);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.2);
+  }
+}
+
+.animate-sound-wave-1 {
+  animation: sound-wave 1s ease-in-out infinite;
+}
+
+.animate-sound-wave-2 {
+  animation: sound-wave 1s ease-in-out infinite;
+  animation-delay: 0.2s;
+}
+
+.animate-sound-wave-3 {
+  animation: sound-wave 1s ease-in-out infinite;
+  animation-delay: 0.4s;
+}
+
+.animate-sound-wave-4 {
+  animation: sound-wave 1s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+/* Dance animation */
+@keyframes dance {
+  0%, 100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  25% {
+    transform: rotate(5deg) translateY(-3px);
+  }
+  50% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  75% {
+    transform: rotate(3deg) translateY(-2px);
+  }
+}
+
+.animate-dance {
+  animation: dance 2s ease-in-out infinite;
+}
+
+/* Steam music animation */
+@keyframes steam-music-1 {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes steam-music-2 {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.4;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes steam-music-3 {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+
+.animate-steam-music-1 {
+  animation: steam-music-1 2.5s ease-out infinite;
+}
+
+.animate-steam-music-2 {
+  animation: steam-music-2 2.5s ease-out infinite;
+  animation-delay: 0.8s;
+}
+
+.animate-steam-music-3 {
+  animation: steam-music-3 2.5s ease-out infinite;
+  animation-delay: 1.6s;
+}
+
+/* Party lights blink */
+@keyframes blink {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-blink-1 {
+  animation: blink 1.5s ease-in-out infinite;
+}
+
+.animate-blink-2 {
+  animation: blink 1.5s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.animate-blink-3 {
+  animation: blink 1.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.animate-blink-4 {
+  animation: blink 1.5s ease-in-out infinite;
+  animation-delay: 0.9s;
+}
+
+.animate-blink-5 {
+  animation: blink 1.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+/* Strum animation for guitar */
+@keyframes strum {
+  0%, 100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.animate-strum {
+  animation: strum 3s ease-in-out infinite;
+}
+
+/* Floating notes for instruments */
+@keyframes float-note {
+  0%, 100% {
+    opacity: 0.4;
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(-10px) translateX(5px);
+  }
+}
+
+.animate-float-note-1 {
+  animation: float-note 3s ease-in-out infinite;
+}
+
+.animate-float-note-2 {
+  animation: float-note 3s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Equalizer bar animations */
+@keyframes equalizer-1 {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.3);
+  }
+}
+
+@keyframes equalizer-2 {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.5);
+  }
+}
+
+@keyframes equalizer-3 {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.2);
+  }
+}
+
+.animate-equalizer-1 {
+  animation: equalizer-1 0.8s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.animate-equalizer-2 {
+  animation: equalizer-2 0.6s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+.animate-equalizer-3 {
+  animation: equalizer-3 0.9s ease-in-out infinite;
+  transform-origin: bottom;
+}
+
+/* Heart beat animation */
+@keyframes heart-beat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.1);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+.animate-heart-beat {
+  animation: heart-beat 1.5s ease-in-out infinite;
+}
+
+/* Sparkle animations */
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2) rotate(45deg);
+  }
+}
+
+.animate-sparkle-1 {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.animate-sparkle-2 {
+  animation: sparkle 2s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-sparkle-3 {
+  animation: sparkle 2s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+.animate-sparkle-4 {
+  animation: sparkle 2s ease-in-out infinite;
+  animation-delay: 1.5s;
+}
+
+/* Twinkle animation for star */
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* Doodle icon animations */
+
+@keyframes doodle-wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-doodle-wiggle {
+  animation: doodle-wiggle 2s ease-in-out infinite;
+}
+
+@keyframes doodle-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.05);
+  }
+}
+
+.animate-doodle-bounce {
+  animation: doodle-bounce 0.6s ease-in-out;
+}
+
+@keyframes doodle-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+}
+
+.animate-doodle-pulse {
+  animation: doodle-pulse 1.5s ease-in-out infinite;
+}
+
+/* Reduced motion support for doodle animations */
+@media (prefers-reduced-motion: reduce) {
+  .animate-doodle-wiggle,
+  .animate-doodle-bounce,
+  .animate-doodle-pulse,
+  .animate-bounce-gentle,
+  .animate-float,
+  .animate-pulse-scale,
+  .animate-breathe,
+  .animate-steam-1,
+  .animate-steam-2,
+  .animate-steam-3,
+  .animate-spin-slow,
+  .animate-sway,
+  .animate-zzz-1,
+  .animate-zzz-2,
+  .animate-zzz-3,
+  .animate-bounce-excited,
+  .animate-sound-wave-1,
+  .animate-sound-wave-2,
+  .animate-sound-wave-3,
+  .animate-sound-wave-4,
+  .animate-dance,
+  .animate-steam-music-1,
+  .animate-steam-music-2,
+  .animate-steam-music-3,
+  .animate-blink-1,
+  .animate-blink-2,
+  .animate-blink-3,
+  .animate-blink-4,
+  .animate-blink-5,
+  .animate-strum,
+  .animate-float-note-1,
+  .animate-float-note-2,
+  .animate-equalizer-1,
+  .animate-equalizer-2,
+  .animate-equalizer-3,
+  .animate-heart-beat,
+  .animate-sparkle-1,
+  .animate-sparkle-2,
+  .animate-sparkle-3,
+  .animate-sparkle-4,
+  .animate-twinkle {
+    animation: none;
+  }
+}
+
+/* ── Floating emoji reactions (GPU-composited) ─────────────────────── */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.3);
+    opacity: 1;
+  }
+  20% {
+    transform: translateY(-25vh) translateX(calc(var(--drift) * 0.3)) scale(1.1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateY(-60vh) translateX(calc(var(--drift) * 0.7)) scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-90vh) translateX(var(--drift)) scale(0.7);
+    opacity: 0;
+  }
+}
+
+.floating-reaction {
+  will-change: transform, opacity;
+  animation: float-up 1.8s ease-out forwards;
+  contain: layout style;
+}

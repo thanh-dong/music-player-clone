@@ -1,0 +1,32 @@
+services:
+  silentiumfm:
+    build:
+      context: .
+      dockerfile: Dockerfile.lan
+      args:
+        VITE_SERVER_URL: "${VITE_SERVER_URL:-}"
+        VITE_SLACK_CLIENT_ID: "${VITE_SLACK_CLIENT_ID:-}"
+        VITE_SLACK_REDIRECT_URI: "${VITE_SLACK_REDIRECT_URI:-https://127.0.0.1:3000/auth/callback}"
+    env_file:
+      - .env
+    environment:
+      BIND_IP: "${BIND_IP:-0.0.0.0}"
+      CERT_IP: "${CERT_IP:-${BIND_IP:-127.0.0.1}}"
+      WEB_APP_URL: "${WEB_APP_URL:-https://127.0.0.1:3000}"
+      SLACK_REDIRECT_URI: "${SLACK_REDIRECT_URI:-https://127.0.0.1:3000/auth/callback}"
+    ports:
+      - "${BIND_IP:-0.0.0.0}:3000:3000"
+    volumes:
+      - silentiumfm-data:/app/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1536M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    restart: unless-stopped
+
+volumes:
+  silentiumfm-data:

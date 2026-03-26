@@ -1,0 +1,1626 @@
+{
+  "version": "2.8",
+  "children": [
+    {
+      "type": "frame",
+      "id": "EGRfA",
+      "x": -334.4230769230769,
+      "y": -150,
+      "name": "Screen 6 - Blacklist",
+      "clip": true,
+      "width": 1440,
+      "height": 900,
+      "fill": "$page-bg",
+      "children": [
+        {
+          "type": "frame",
+          "id": "EQJyZ",
+          "name": "sb6",
+          "width": 240,
+          "height": "fill_container",
+          "fill": "$surface",
+          "layout": "vertical",
+          "padding": [
+            24,
+            16
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "xPit7",
+              "name": "logoArea",
+              "gap": 10,
+              "padding": [
+                0,
+                0,
+                24,
+                0
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon_font",
+                  "id": "pERS2",
+                  "name": "logoIcon",
+                  "width": 24,
+                  "height": 24,
+                  "iconFontName": "radio",
+                  "iconFontFamily": "lucide",
+                  "fill": "$green-accent"
+                },
+                {
+                  "type": "text",
+                  "id": "9yXJ5",
+                  "name": "logoText",
+                  "fill": "$text-primary",
+                  "content": "SilentiumFM",
+                  "fontFamily": "Plus Jakarta Sans",
+                  "fontSize": 20,
+                  "fontWeight": "700"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "aFYYc",
+              "name": "navGroup",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 2,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YLwZt",
+                  "name": "nav1",
+                  "width": "fill_container",
+                  "fill": "none",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "Ly26r",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "layout-dashboard",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "u9bRv",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Dashboard",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "NNYe5",
+                  "name": "nav2",
+                  "width": "fill_container",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "xPJMw",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "list-music",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Lu8Bj",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Playlist",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "1DA28",
+                  "name": "nav3",
+                  "width": "fill_container",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "eBaPD",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "circle-plus",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ebf18",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Add Song",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "P7JIW",
+                  "name": "nav4",
+                  "width": "fill_container",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "NyQ8u",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "thumbs-up",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "lCDB2",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Voting",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "S9faG",
+                  "name": "nav5",
+                  "width": "fill_container",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "47Wib",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "trophy",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "7AayA",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Leaderboard",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "TaBpM",
+                  "name": "nav6",
+                  "width": "fill_container",
+                  "fill": "$surface-elevated",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "Jvxl7",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "ban",
+                      "iconFontFamily": "lucide",
+                      "fill": "$green-accent"
+                    },
+                    {
+                      "type": "text",
+                      "id": "cBhr8",
+                      "name": "navLabel",
+                      "fill": "$text-primary",
+                      "content": "Blacklist",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "EP50T",
+                  "name": "nav7",
+                  "width": "fill_container",
+                  "cornerRadius": 8,
+                  "gap": 12,
+                  "padding": [
+                    10,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "P45YM",
+                      "name": "navIcon",
+                      "width": 20,
+                      "height": 20,
+                      "iconFontName": "puzzle",
+                      "iconFontFamily": "lucide",
+                      "fill": "$text-secondary"
+                    },
+                    {
+                      "type": "text",
+                      "id": "9OoMp",
+                      "name": "navLabel",
+                      "fill": "$text-secondary",
+                      "content": "Extension",
+                      "fontFamily": "Inter",
+                      "fontSize": 14,
+                      "fontWeight": "500"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "zCiZU",
+          "name": "main6",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 24,
+          "padding": [
+            32,
+            40
+          ],
+          "children": [
+            {
+              "type": "frame",
+              "id": "I1vJH",
+              "name": "blHeader",
+              "width": "fill_container",
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "NvBbR",
+                  "name": "blLeft",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ftttE",
+                      "name": "blTitle",
+                      "fill": "$text-primary",
+                      "content": "Blacklist & Genre Control",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 28,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Fl6H7",
+                      "name": "blSub",
+                      "fill": "$text-secondary",
+                      "content": "Manage blocked songs and restricted genres",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GP2GX",
+                  "name": "blAddBtn",
+                  "fill": "$red-accent",
+                  "cornerRadius": 8,
+                  "gap": 8,
+                  "padding": [
+                    10,
+                    18
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon_font",
+                      "id": "U4sRP",
+                      "name": "blAddIcon",
+                      "width": 16,
+                      "height": 16,
+                      "iconFontName": "ban",
+                      "iconFontFamily": "lucide",
+                      "fill": "#FFFFFF"
+                    },
+                    {
+                      "type": "text",
+                      "id": "OdOzi",
+                      "name": "blAddText",
+                      "fill": "#FFFFFF",
+                      "content": "Block Song",
+                      "fontFamily": "Inter",
+                      "fontSize": 13,
+                      "fontWeight": "600"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "lKYsv",
+              "name": "blContent",
+              "width": "fill_container",
+              "height": "fill_container",
+              "gap": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "mYzMt",
+                  "name": "blockedPanel",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "DhhGC",
+                      "name": "blockedTitle",
+                      "fill": "$text-primary",
+                      "content": "Blocked Songs",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "oMio4",
+                      "name": "blockedList",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "be5yP",
+                          "name": "bs1",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "j1ZMg",
+                              "name": "bs1Thumb",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#333333",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "zUOXu",
+                              "name": "bs1Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "8PyFX",
+                                  "name": "bs1Title",
+                                  "fill": "$text-primary",
+                                  "content": "Baby Shark",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ET5m0",
+                                  "name": "bs1Reason",
+                                  "fill": "$red-accent",
+                                  "content": "Reason: Repetitive / annoying",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "WblYa",
+                              "name": "bs1Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "thAOx",
+                                  "name": "bs1By",
+                                  "fill": "$text-muted",
+                                  "content": "by @admin",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "TLn6N",
+                                  "name": "bs1Date",
+                                  "fill": "$text-muted",
+                                  "content": "Jan 15",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon_font",
+                              "id": "3bphX",
+                              "name": "bs1Remove",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "x",
+                              "iconFontFamily": "lucide",
+                              "fill": "$text-muted"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V6wH0",
+                          "name": "bs2",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "nqHGK",
+                              "name": "bs1Thumb",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#333333",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "j7NQy",
+                              "name": "bs1Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "9Zuma",
+                                  "name": "bs1Title",
+                                  "fill": "$text-primary",
+                                  "content": "Friday",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "DuAds",
+                                  "name": "bs1Reason",
+                                  "fill": "$red-accent",
+                                  "content": "Reason: Overplayed",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "g3cK2",
+                              "name": "bs1Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "96jao",
+                                  "name": "bs1By",
+                                  "fill": "$text-muted",
+                                  "content": "by @sarah",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "CsmN7",
+                                  "name": "bs1Date",
+                                  "fill": "$text-muted",
+                                  "content": "Jan 22",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon_font",
+                              "id": "dtxU7",
+                              "name": "bs1Remove",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "x",
+                              "iconFontFamily": "lucide",
+                              "fill": "$text-muted"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "zYFBB",
+                          "name": "bs3",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "XgxUe",
+                              "name": "bs1Thumb",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#333333",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "f4T6f",
+                              "name": "bs1Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WzZSO",
+                                  "name": "bs1Title",
+                                  "fill": "$text-primary",
+                                  "content": "Despacito",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "AmS5k",
+                                  "name": "bs1Reason",
+                                  "fill": "$red-accent",
+                                  "content": "Reason: Overplayed",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "AOoDx",
+                              "name": "bs1Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NViJB",
+                                  "name": "bs1By",
+                                  "fill": "$text-muted",
+                                  "content": "by @admin",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BG4rv",
+                                  "name": "bs1Date",
+                                  "fill": "$text-muted",
+                                  "content": "Feb 3",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon_font",
+                              "id": "UyQig",
+                              "name": "bs1Remove",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "x",
+                              "iconFontFamily": "lucide",
+                              "fill": "$text-muted"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "VTe4k",
+                          "name": "bs4",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "36W2D",
+                              "name": "bs1Thumb",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#333333",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "udGqv",
+                              "name": "bs1Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "a1fzw",
+                                  "name": "bs1Title",
+                                  "fill": "$text-primary",
+                                  "content": "What Does the Fox Say",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "tZlgL",
+                                  "name": "bs1Reason",
+                                  "fill": "$red-accent",
+                                  "content": "Reason: Not music",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w8WGC",
+                              "name": "bs1Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Y86JU",
+                                  "name": "bs1By",
+                                  "fill": "$text-muted",
+                                  "content": "by @mike",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "FT0sl",
+                                  "name": "bs1Date",
+                                  "fill": "$text-muted",
+                                  "content": "Feb 10",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon_font",
+                              "id": "x4mOH",
+                              "name": "bs1Remove",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "x",
+                              "iconFontFamily": "lucide",
+                              "fill": "$text-muted"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CljLi",
+                          "name": "bs5",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "SBC35",
+                              "name": "bs1Thumb",
+                              "width": 40,
+                              "height": 40,
+                              "fill": "#333333",
+                              "cornerRadius": 6
+                            },
+                            {
+                              "type": "frame",
+                              "id": "M9jcr",
+                              "name": "bs1Info",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "MSWvX",
+                                  "name": "bs1Title",
+                                  "fill": "$text-primary",
+                                  "content": "Gangnam Style",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 14,
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "OB4wP",
+                                  "name": "bs1Reason",
+                                  "fill": "$red-accent",
+                                  "content": "Reason: Disruptive",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "dfHP5",
+                              "name": "bs1Meta",
+                              "layout": "vertical",
+                              "gap": 2,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NraJ7",
+                                  "name": "bs1By",
+                                  "fill": "$text-muted",
+                                  "content": "by @admin",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "OG3wj",
+                                  "name": "bs1Date",
+                                  "fill": "$text-muted",
+                                  "content": "Feb 18",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 11,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "icon_font",
+                              "id": "TYSOf",
+                              "name": "bs1Remove",
+                              "width": 16,
+                              "height": 16,
+                              "iconFontName": "x",
+                              "iconFontFamily": "lucide",
+                              "fill": "$text-muted"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "41Obx",
+                  "name": "genrePanel",
+                  "clip": true,
+                  "width": 420,
+                  "height": "fill_container",
+                  "fill": "$surface",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 20,
+                  "padding": 24,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "aVQlM",
+                      "name": "genreTitle",
+                      "fill": "$text-primary",
+                      "content": "Blocked Genres",
+                      "fontFamily": "Plus Jakarta Sans",
+                      "fontSize": 18,
+                      "fontWeight": "700"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uheqf",
+                      "name": "genreDesc",
+                      "fill": "$text-secondary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Toggle genres on/off to control what can be added to the playlist",
+                      "fontFamily": "Inter",
+                      "fontSize": 12,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "4kYYD",
+                      "name": "genreList",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "mHBo9",
+                          "name": "g1",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tQqab",
+                              "name": "g1Name",
+                              "fill": "$text-primary",
+                              "content": "Heavy Metal",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rbyXR",
+                              "name": "g1Toggle",
+                              "width": 40,
+                              "height": 22,
+                              "fill": "$red-accent",
+                              "cornerRadius": 11,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "PjChN",
+                                  "x": 20,
+                                  "y": 2,
+                                  "name": "g1Dot",
+                                  "fill": "#FFFFFF",
+                                  "width": 18,
+                                  "height": 18
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "4VSPG",
+                          "name": "g2",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "vjE1S",
+                              "name": "g1Name",
+                              "fill": "$text-primary",
+                              "content": "Screamo",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k9TgI",
+                              "name": "g1Toggle",
+                              "width": 40,
+                              "height": 22,
+                              "fill": "$red-accent",
+                              "cornerRadius": 11,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "gmz6a",
+                                  "x": 20,
+                                  "y": 2,
+                                  "name": "g1Dot",
+                                  "fill": "#FFFFFF",
+                                  "width": 18,
+                                  "height": 18
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KafCD",
+                          "name": "g3",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "VILYv",
+                              "name": "g1Name",
+                              "fill": "$text-primary",
+                              "content": "Death Metal",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "MLSGV",
+                              "name": "g1Toggle",
+                              "width": 40,
+                              "height": 22,
+                              "fill": "$red-accent",
+                              "cornerRadius": 11,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "M9rqm",
+                                  "x": 20,
+                                  "y": 2,
+                                  "name": "g1Dot",
+                                  "fill": "#FFFFFF",
+                                  "width": 18,
+                                  "height": 18
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nBiqh",
+                          "name": "g4",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "FFp6O",
+                              "name": "g1Name",
+                              "fill": "$text-primary",
+                              "content": "Country",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "x4wzM",
+                              "name": "g1Toggle",
+                              "width": 40,
+                              "height": 22,
+                              "fill": "$surface-hover",
+                              "cornerRadius": 11,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "FMVK5",
+                                  "x": 2,
+                                  "y": 2,
+                                  "name": "g1Dot",
+                                  "fill": "$text-muted",
+                                  "width": 18,
+                                  "height": 18
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "v8AgM",
+                          "name": "g5",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hJGXs",
+                              "name": "g1Name",
+                              "fill": "$text-primary",
+                              "content": "Reggaeton",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "g42dc",
+                              "name": "g1Toggle",
+                              "width": 40,
+                              "height": 22,
+                              "fill": "$surface-hover",
+                              "cornerRadius": 11,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "pKacb",
+                                  "x": 2,
+                                  "y": 2,
+                                  "name": "g1Dot",
+                                  "fill": "$text-muted",
+                                  "width": 18,
+                                  "height": 18
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FcJj6",
+                          "name": "g6",
+                          "width": "fill_container",
+                          "fill": "$surface-elevated",
+                          "cornerRadius": 8,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "C5Oj2",
+                              "name": "g1Name",
+                              "fill": "$text-primary",
+                              "content": "K-Pop",
+                              "fontFamily": "Inter",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "xwYK3",
+                              "name": "g1Toggle",
+                              "width": 40,
+                              "height": 22,
+                              "fill": "$surface-hover",
+                              "cornerRadius": 11,
+                              "layout": "none",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "tCMBf",
+                                  "x": 2,
+                                  "y": 2,
+                                  "name": "g1Dot",
+                                  "fill": "$text-muted",
+                                  "width": 18,
+                                  "height": 18
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "emRCf",
+                      "name": "chipSection",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 10,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "cSQaf",
+                          "name": "chipLabel",
+                          "fill": "$text-secondary",
+                          "content": "Allowed Genres",
+                          "fontFamily": "Inter",
+                          "fontSize": 13,
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "dyUHu",
+                          "name": "chipRow1",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "xon1k",
+                              "name": "c1",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ssVLF",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Pop",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "1xMfD",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QuXdJ",
+                              "name": "c2",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WvOWs",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Rock",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "1T3MZ",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "iUg2M",
+                              "name": "c3",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "jiXfz",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Hip-Hop",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "B6Xvj",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "grQbf",
+                              "name": "c4",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "tlT7C",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "R&B",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "mhjho",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "BZrlc",
+                          "name": "chipRow2",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "tmxqE",
+                              "name": "c5",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "M8an9",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Jazz",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "MnKwR",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "FRFAT",
+                              "name": "c6",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "K7UQD",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Electronic",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "XRpZn",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VJk7y",
+                              "name": "c7",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "SMNu4",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Indie",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "uVYEg",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "sORaA",
+                              "name": "c8",
+                              "fill": "$surface-elevated",
+                              "cornerRadius": 24,
+                              "gap": 6,
+                              "padding": [
+                                6,
+                                12
+                              ],
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Hxl1P",
+                                  "name": "genreLabel",
+                                  "fill": "$text-primary",
+                                  "content": "Latin",
+                                  "fontFamily": "Inter",
+                                  "fontSize": 12,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "icon_font",
+                                  "id": "KIUaj",
+                                  "name": "genreClose",
+                                  "width": 12,
+                                  "height": 12,
+                                  "iconFontName": "x",
+                                  "iconFontFamily": "lucide",
+                                  "fill": "$text-muted"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variables": {
+    "page-bg": {
+      "type": "color",
+      "value": "#121212"
+    },
+    "surface": {
+      "type": "color",
+      "value": "#1E1E1E"
+    },
+    "green-accent": {
+      "type": "color",
+      "value": "#1DB954"
+    },
+    "text-primary": {
+      "type": "color",
+      "value": "#FFFFFF"
+    },
+    "text-secondary": {
+      "type": "color",
+      "value": "#B3B3B3"
+    },
+    "surface-elevated": {
+      "type": "color",
+      "value": "#282828"
+    },
+    "red-accent": {
+      "type": "color",
+      "value": "#E74C3C"
+    },
+    "text-muted": {
+      "type": "color",
+      "value": "#6A6A6A"
+    },
+    "surface-hover": {
+      "type": "color",
+      "value": "#333333"
+    }
+  }
+}

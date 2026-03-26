@@ -1,0 +1,35 @@
+{
+  "name": "music-player",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "playwright test",
+    "test:server": "pnpm --filter @music-player/server test",
+    "test:web": "pnpm --filter @music-player/web test",
+    "test:shared": "pnpm --filter @music-player/shared test",
+    "lint": "biome check packages/",
+    "lint:fix": "biome check --write packages/",
+    "load-test:seed": "pnpm --filter @music-player/load-test seed",
+    "load-test:clean": "pnpm --filter @music-player/load-test clean",
+    "load-test:smoke": "pnpm --filter @music-player/load-test test:smoke",
+    "load-test:load": "pnpm --filter @music-player/load-test test:load",
+    "load-test:stress": "pnpm --filter @music-player/load-test test:stress",
+    "load-test:spike": "pnpm --filter @music-player/load-test test:spike",
+    "load-test:soak": "pnpm --filter @music-player/load-test test:soak",
+    "load-test:audio": "pnpm --filter @music-player/load-test test:audio-stream",
+    "load-test:docker": "bash ./packages/load-test/scripts/docker-run.sh"
+  },
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.1"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.4",
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.3.1"
+  }
+}

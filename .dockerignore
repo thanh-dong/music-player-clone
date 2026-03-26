@@ -1,0 +1,14 @@
+node_modules
+**/node_modules
+.git
+.gitignore
+.env
+.env.*.local
+.local.env
+.lan.env
+dist
+**/dist
+.output
+**/.output
+reports
+*.log

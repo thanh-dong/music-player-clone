@@ -1,0 +1,27 @@
+services:
+  api-server:
+    build:
+      context: .
+      dockerfile: Dockerfile.loadtest
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./data:/app/data
+      - ./.env.loadtest:/app/.env:ro
+    environment:
+      DATABASE_PATH: /app/data/load-test.db
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1536M
+        reservations:
+          cpus: "0.5"
+          memory: 512M
+    restart: "no"
+    healthcheck:
+      test: ["CMD", "bun", "-e", "fetch('http://localhost:3001/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s

@@ -1,0 +1,16 @@
+{
+  "name": "@music-player/load-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "bun run scripts/seed-test-data.ts",
+    "clean": "bun run scripts/cleanup-test-data.ts",
+    "test:smoke": "k6 run --out web-dashboard scenarios/smoke.js",
+    "test:load": "k6 run --out web-dashboard scenarios/load.js",
+    "test:stress": "k6 run --out web-dashboard scenarios/stress.js",
+    "test:spike": "k6 run --out web-dashboard scenarios/spike.js",
+    "test:soak": "k6 run --out web-dashboard scenarios/soak.js",
+    "test:audio-stream": "k6 run --out web-dashboard scenarios/audio-stream-stress.js",
+    "test:websocket": "k6 run --out web-dashboard scenarios/websocket-stress.js"
+  }
+}
